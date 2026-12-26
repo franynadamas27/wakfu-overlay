@@ -7,7 +7,7 @@ from datetime import timedelta
 from wakfu_insights.analytics.engine import StatsEngine
 from wakfu_insights.analytics.support import SupportProfile
 from wakfu_insights.domain.events import CombatEvent, EventType
-from wakfu_insights.domain.models import Combat
+from wakfu_insights.domain.models import Combat, CombatState
 
 
 class ReplayController:
@@ -20,7 +20,11 @@ class ReplayController:
 
     def restart(self) -> None:
         self.index = 0
-        self.engine = StatsEngine(self.combat, self.profile)
+        # The engine gets its own growing copy, so no view can show events from the future.
+        shown = self.combat.model_copy(
+            update={"events": [], "rounds": 0, "state": CombatState.ACTIVE}
+        )
+        self.engine = StatsEngine(shown, self.profile)
         events = self.combat.events
         self._cursor = events[0].time if events else self.combat.started_at
 
@@ -52,7 +56,13 @@ class ReplayController:
 
     def _step(self) -> CombatEvent:
         event = self.combat.events[self.index]
+        combat = self.engine.combat
+        combat.events.append(event)
+        if event.type is EventType.ROUND_STARTED:
+            combat.rounds += 1
         self.engine.consume(event)
         self.index += 1
+        if self.finished:
+            combat.state = self.combat.state
         self._cursor = max(self._cursor, event.time)
         return event

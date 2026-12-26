@@ -27,6 +27,16 @@ def metric_name(metric: Metric) -> str:
     }[metric]
 
 
+def metric_short_name(metric: Metric) -> str:
+    """Fits the title bar of a narrow overlay panel."""
+    return {
+        Metric.RESISTANCE: tr("Resistencias"),
+        Metric.OFFENSIVE: tr("Bonif. ofensivas"),
+        Metric.SUPPORT_DAMAGE: tr("Daño por soporte"),
+        Metric.SUMMON: tr("Invocaciones"),
+    }.get(metric, metric_name(metric))
+
+
 def metric_unit(metric: Metric) -> str:
     return {
         Metric.RESISTANCE: tr("puntos de resistencia"),

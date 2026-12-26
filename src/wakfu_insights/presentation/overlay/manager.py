@@ -95,6 +95,7 @@ class PlayerPopup(QWidget):
         self._label(title, "muted")
         bars = BarList(20)
         bars.animated = False
+        bars.ranked = ordered
         theme = self.controller.theme
         apply_colors(bars, theme["text"], theme["muted"], theme["raised"])
         bars.set_items(
@@ -116,7 +117,6 @@ class OverlayManager(QObject):
         self.popup = PlayerPopup(controller)
         self.visible = False
         self.click_through = False
-        self.failed_hotkeys: list[str] = []
         self._filter = _HotkeyFilter(self._hotkey)
         for config in controller.settings.panels:
             self._create(config)
@@ -185,9 +185,10 @@ class OverlayManager(QObject):
         self.unregister_hotkeys()
         settings = self.controller.settings
         wanted = {_TOGGLE: settings.hotkey_toggle, _CLICK_THROUGH: settings.hotkey_click_through}
-        self.failed_hotkeys = [
+        self.controller.failed_hotkeys = [
             text for number, text in wanted.items() if not windows.register_hotkey(number, text)
         ]
+        self.controller.hotkeys_changed.emit()
 
     @staticmethod
     def unregister_hotkeys() -> None:
@@ -207,3 +208,5 @@ class OverlayManager(QObject):
             app.removeNativeEventFilter(self._filter)
         for panel in self.panels:
             panel.hide()
+            panel.deleteLater()
+        self.popup.deleteLater()

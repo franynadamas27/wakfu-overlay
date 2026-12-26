@@ -9,10 +9,8 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from alembic import command
-from alembic.config import Config
 from pydantic import TypeAdapter
-from sqlalchemy import Engine, create_engine, delete, event, func, select
+from sqlalchemy import Engine, create_engine, delete, event, func, inspect, select, text
 from sqlalchemy.orm import Session, selectinload
 
 from wakfu_insights.analytics.engine import StatsEngine
@@ -22,6 +20,7 @@ from wakfu_insights.domain.models import Combat, CombatState, Entity, Outcome
 
 from .schema import Base, CombatRow, EventLogRow, ParticipantRow, SpellRow
 
+HEAD = "0001"  # newest migration; a test keeps it in step
 _EVENTS = TypeAdapter(list[CombatEvent])
 
 
@@ -82,6 +81,14 @@ def _enable_foreign_keys(connection: Any, _record: Any) -> None:
 
 
 def migrate(engine: Engine) -> None:
+    if inspect(engine).has_table("alembic_version"):
+        with engine.connect() as connection:
+            if connection.scalar(text("SELECT version_num FROM alembic_version")) == HEAD:
+                return
+    # Imported only when there is something to do: it costs memory and start-up time.
+    from alembic import command
+    from alembic.config import Config
+
     config = Config()
     config.set_main_option("script_location", str(resource_dir() / "storage" / "migrations"))
     config.set_main_option("path_separator", "os")

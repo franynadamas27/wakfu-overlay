@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from PySide6.QtGui import QColor, QPalette
+
 from wakfu_insights.domain.models import Combat
 
 DARK = {
@@ -52,6 +54,19 @@ class Theme:
         return colors
 
 
+def palette(theme: Theme) -> QPalette:
+    """For the parts Fusion draws itself, such as check boxes."""
+    roles = QPalette.ColorRole
+    result = QPalette(QColor(theme["raised"]), QColor(theme["background"]))
+    for role, token in (
+        (roles.Base, "raised"), (roles.Text, "text"), (roles.WindowText, "text"),
+        (roles.ButtonText, "text"), (roles.PlaceholderText, "muted"),
+        (roles.Highlight, "accent"), (roles.Accent, "accent"),
+    ):  # fmt: skip
+        result.setColor(role, QColor(theme[token]))
+    return result
+
+
 def stylesheet(theme: Theme, font_size: int) -> str:
     t = theme.tokens
     return f"""
@@ -90,6 +105,7 @@ QMenu::item:disabled {{ color: {t["muted"]}; }}
 QTableWidget, QTreeWidget, QListWidget {{ background: {t["panel"]}; border: 1px solid {t["border"]};
     border-radius: 6px; gridline-color: {t["border"]}; alternate-background-color: {t["raised"]};
     selection-background-color: {t["border"]}; selection-color: {t["text"]}; }}
+QTableWidget::item {{ padding: 0 8px; }}
 QHeaderView::section {{ background: {t["raised"]}; color: {t["muted"]}; border: none;
     padding: 6px 8px; }}
 QTableCornerButton::section {{ background: {t["raised"]}; border: none; }}
@@ -102,5 +118,6 @@ QScrollBar:horizontal {{ background: transparent; height: 10px; }}
 QScrollBar::handle {{ background: {t["border"]}; border-radius: 4px; min-height: 24px;
     min-width: 24px; }}
 QScrollBar::add-line, QScrollBar::sub-line {{ width: 0; height: 0; }}
+QScrollBar::add-page, QScrollBar::sub-page {{ background: transparent; }}
 #mono {{ font-family: "JetBrains Mono", "Cascadia Mono", "Consolas", monospace; }}
 """

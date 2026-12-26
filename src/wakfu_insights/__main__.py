@@ -7,8 +7,8 @@ import logging
 import os
 import sys
 from logging.handlers import RotatingFileHandler
+from typing import TYPE_CHECKING
 
-import pyqtgraph as pg
 from PySide6.QtGui import QAction
 from PySide6.QtNetwork import QLocalServer, QLocalSocket
 from PySide6.QtWidgets import QApplication, QMenu, QSystemTrayIcon
@@ -17,11 +17,16 @@ from wakfu_insights import __version__
 from wakfu_insights.application.settings import SettingsStore, data_dir
 from wakfu_insights.i18n import set_language, tr
 from wakfu_insights.presentation.controller import AppController
-from wakfu_insights.presentation.dashboard.window import Dashboard
 from wakfu_insights.presentation.overlay.manager import OverlayManager
-from wakfu_insights.presentation.themes.theme import stylesheet
+from wakfu_insights.presentation.themes.theme import palette, stylesheet
 from wakfu_insights.presentation.widgets.icons import icon
 from wakfu_insights.storage.repository import CombatRepository
+
+if TYPE_CHECKING:
+    from wakfu_insights.presentation.dashboard.window import Dashboard
+
+# One thread is plenty here and saves some 370 MB of buffers reserved by OpenBLAS.
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 
 _INSTANCE = "wakfu-combat-insights"
 
@@ -47,17 +52,15 @@ class Application:
         set_language(settings.language)
         self.controller = AppController(repository, store)
         repository.apply_retention(settings.keep_days)
-        pg.setConfigOptions(antialias=True)
+        qt.setStyle("Fusion")  # same look on every Windows version
+        qt.setPalette(palette(self.controller.theme))
         qt.setStyleSheet(stylesheet(self.controller.theme, settings.font_size))
         app_icon = icon("app", self.controller.theme["accent"], 32)
         qt.setWindowIcon(app_icon)
-        self.dashboard = Dashboard(self.controller)
+        self._dashboard: Dashboard | None = None
         self.overlay = OverlayManager(self.controller)
         self.overlay.dashboard_requested.connect(self.open_dashboard)
-        self.overlay.settings_requested.connect(
-            lambda: self.dashboard.show_page(self.dashboard.settings)
-        )
-        self.dashboard.settings.show_failed_hotkeys(self.overlay.failed_hotkeys)
+        self.overlay.settings_requested.connect(self._open_settings)
         self._hotkeys = (settings.hotkey_toggle, settings.hotkey_click_through)
         self.controller.settings_changed.connect(self._settings_changed)
         self._build_tray(app_icon)
@@ -76,7 +79,7 @@ class Application:
         self.menu.addAction(tr("Abrir dashboard"), self.open_dashboard)
         self.menu.addAction(self.show_overlay)
         self.menu.addAction(self.pass_clicks)
-        self.menu.addAction(tr("Iniciar demostración"), self.controller.start_demo)
+        self.menu.addAction(tr("Iniciar demostración"), self.start_demo)
         self.menu.addSeparator()
         self.menu.addAction(tr("Salir"), self.qt.quit)
         self.tray.setContextMenu(self.menu)
@@ -89,8 +92,31 @@ class Application:
         )
         self.tray.show()
 
+    @property
+    def dashboard(self) -> Dashboard:
+        if self._dashboard is None:
+            # Loaded on demand: the chart library is not needed to use the overlay.
+            import pyqtgraph as pg
+
+            from wakfu_insights.presentation.dashboard.window import Dashboard
+
+            pg.setConfigOptions(antialias=True)
+            self._dashboard = Dashboard(self.controller)
+        return self._dashboard
+
     def open_dashboard(self) -> None:
         self.dashboard.show_page()
+
+    def _open_settings(self) -> None:
+        from wakfu_insights.presentation.dashboard.system import SettingsPage
+
+        self.dashboard.show_page(SettingsPage)
+
+    def start_demo(self) -> None:
+        from wakfu_insights.presentation.dashboard.analysis import LivePage
+
+        self.controller.start_demo()
+        self.dashboard.show_page(LivePage)
 
     def _settings_changed(self) -> None:
         settings = self.controller.settings
@@ -98,11 +124,12 @@ class Application:
         if wanted != self._hotkeys:
             self._hotkeys = wanted
             self.overlay.register_hotkeys()
-            self.dashboard.settings.show_failed_hotkeys(self.overlay.failed_hotkeys)
 
     def shutdown(self) -> None:
         self.overlay.shutdown()
         self.tray.hide()
+        if self._dashboard:
+            self._dashboard.deleteLater()
         self.controller.shutdown()
         self.controller.repository.close()
 
@@ -129,7 +156,11 @@ def main() -> int:
     if arguments.smoke_test:
         application = Application(qt)
         application.controller.start_demo()
-        qt.processEvents()
+        for row in range(len(application.dashboard.factories)):
+            application.dashboard.sidebar.setCurrentRow(row)
+            qt.processEvents()
+        from wakfu_insights.export import static_charts  # noqa: F401  (proves it is bundled)
+
         application.shutdown()
         return 0
     if _already_running():
@@ -140,11 +171,10 @@ def main() -> int:
     application = Application(qt)
     server.newConnection.connect(application.open_dashboard)
     if not arguments.tray:
-        application.dashboard.show()
+        application.open_dashboard()
     application.controller.start_source()
     if arguments.demo:
-        application.controller.start_demo()
-        application.dashboard.show_page(application.dashboard.live)
+        application.start_demo()
     code = qt.exec()
     application.shutdown()
     return code

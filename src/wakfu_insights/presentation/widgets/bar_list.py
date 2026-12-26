@@ -37,6 +37,7 @@ class BarList(QWidget):
         super().__init__(parent)
         self.row_height = row_height
         self.animated = True
+        self.ranked = True  # False keeps the given order
         self.max_rows = 20
         self.text_color = "#E9EDF5"
         self.muted_color = "#96A2B5"
@@ -50,9 +51,11 @@ class BarList(QWidget):
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
 
     def set_items(self, items: Sequence[BarItem]) -> None:
-        """``items`` must be sorted. Ties keep their previous order to avoid flicker."""
+        """Sorts by value. Ties keep their previous order to avoid flicker."""
         position = {key: i for i, key in enumerate(self._order)}
-        ranked = sorted(items, key=lambda i: (-i.value, position.get(i.key, len(position))))
+        ranked = list(items)
+        if self.ranked:
+            ranked.sort(key=lambda i: (-i.value, position.get(i.key, len(position))))
         ranked = ranked[: self.max_rows]
         top = max((i.value for i in ranked), default=0.0)
         self._order = [i.key for i in ranked]

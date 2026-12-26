@@ -164,6 +164,7 @@ class ExportDialog(QDialog):
 
 class HistoryPage(Page):
     open_requested = Signal()
+    replay_requested = Signal()
     compare_requested = Signal(list)
 
     def __init__(self, controller: AppController) -> None:
@@ -195,13 +196,16 @@ class HistoryPage(Page):
             (tr("De 5 a 15 min"), (300, 900)), (tr("Más de 15 min"), (900, None)),
         ):  # fmt: skip
             self.length.addItem(name, limits)
-        filters = QHBoxLayout()
-        filters.addWidget(self.text, 1)
+        search, filters = QHBoxLayout(), QHBoxLayout()
+        search.addWidget(self.text, 1)
+        for check in (self.favorites, self.simulated):
+            search.addWidget(check)
         for box in (
             self.character, self.outcome, self.period, self.since, self.length, self.tag,
-            self.favorites, self.simulated,
         ):  # fmt: skip
             filters.addWidget(box)
+        filters.addStretch()
+        self.body.addLayout(search)
         self.body.addLayout(filters)
         self.text.textChanged.connect(lambda _: self.refresh())
         self.since.dateChanged.connect(lambda _: self.refresh())
@@ -218,6 +222,8 @@ class HistoryPage(Page):
             multi=True,
         )  # fmt: skip
         self.table.setMinimumHeight(380)
+        header = self.table.horizontalHeader()
+        header.setSectionResizeMode(6, header.ResizeMode.Stretch)
         self.table.doubleClicked.connect(lambda _: self._open())
         self.table.itemSelectionChanged.connect(self._selection)
         self.body.addWidget(self.table, 1)
@@ -238,12 +244,14 @@ class HistoryPage(Page):
             )
         }
         self.button_row.addStretch()
+        self.body.addLayout(self.button_row)
+        self.button_row = QHBoxLayout()
         self._button(tr("Importar combate compartido"), self._import_session)
         self._button(tr("Importar registro del juego"), self._import_log)
+        self.button_row.addStretch()
         self.body.addLayout(self.button_row)
-        controller.history_changed.connect(self.reload)
         controller.imported.connect(self._imported)
-        self.reload()
+        self.update_on(self.reload, controller.history_changed)
 
     def _button(self, text: str, action) -> QPushButton:  # type: ignore[no-untyped-def]
         button = QPushButton(text)
@@ -326,6 +334,7 @@ class HistoryPage(Page):
     def _replay(self) -> None:
         combat = self.controller.repository.load(self.table.selected_ids()[0])
         self.controller.start_replay(combat)
+        self.replay_requested.emit()
 
     def _compare(self) -> None:
         self.compare_requested.emit(self.table.selected_ids())
@@ -428,8 +437,7 @@ class ComparePage(Page):
         self.warnings = label("", "warning", wrap=True)
         self.choice = QComboBox()
         self.choice.currentIndexChanged.connect(lambda _: self._draw())
-        self.table = Table([tr("Métrica")])
-        self.table.setSortingEnabled(False)
+        self.table = Table([tr("Métrica")], sortable=False)
         self.table.setMinimumHeight(420)
         self.chart = ChartView(controller.theme, 320)
         for widget in (self.info, self.warnings):
@@ -486,7 +494,6 @@ class ComparePage(Page):
                 row.append((labels.number(value), value))
             rows.append(row)
         self.table.fill(rows)
-        self.table.setSortingEnabled(False)
 
         series = []
         for head, engine in zip(heads, self.engines, strict=True):
@@ -553,13 +560,12 @@ class GlobalPage(Page):
             table.setMinimumHeight(240)
             lists.addWidget(table, index // 2, index % 2)
         self.body.addLayout(lists)
-        controller.history_changed.connect(self.reload)
         self.character.currentIndexChanged.connect(lambda _: self._character())
         self.boss.currentIndexChanged.connect(lambda _: self._draw())
         self.group.currentIndexChanged.connect(lambda _: self._draw())
         self.simulated.toggled.connect(lambda _: self._character())
         self.points: list[HistoryPoint] = []
-        self.reload()
+        self.update_on(self.reload, controller.history_changed)
 
     def reload(self) -> None:
         current = self.character.currentData()
@@ -594,6 +600,8 @@ class GlobalPage(Page):
         if n < _SMALL_SAMPLE:
             text += " " + tr("Es demasiado pequeña para hablar de tendencias.")
         self.sample.setText(text)
+        token = "warning" if n < _SMALL_SAMPLE else "muted"
+        self.sample.setStyleSheet(f"color: {self.controller.theme[token]};")
         turns = sum(p.turns for p in points)
 
         def mean(values: list[float]) -> str:

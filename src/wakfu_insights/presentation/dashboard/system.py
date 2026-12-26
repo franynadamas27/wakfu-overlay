@@ -115,7 +115,6 @@ class SettingsPage(Page):
 
         self.colors = self._section(tr("Colores de los personajes"))
         self._color_rows: list[QPushButton] = []
-        controller.selected_changed.connect(self._load_colors)
 
         self._section(tr("Estimación de soporte"))
         self.body.addWidget(
@@ -143,9 +142,9 @@ class SettingsPage(Page):
         buttons.addWidget(save)
         buttons.addStretch()
         self.body.addLayout(buttons)
-        controller.selected_changed.connect(self._load_profile)
-        self._load_colors()
-        self._load_profile()
+        self.update_on(self._load_colors, controller.selected_changed)
+        self.update_on(self._load_profile, controller.selected_changed)
+        self.update_on(self._show_failed_hotkeys, controller.hotkeys_changed)
         self.body.addStretch()
 
     # -- builders -----------------------------------------------------------------
@@ -170,6 +169,7 @@ class SettingsPage(Page):
         self, field: str, low: int, high: int, suffix: str = "", restart: bool = False
     ) -> QSpinBox:
         spin = QSpinBox()
+        spin.setButtonSymbols(QSpinBox.ButtonSymbols.NoButtons)
         spin.setRange(low, high)
         spin.setSuffix(suffix)
         spin.setValue(getattr(self.controller.settings, field))
@@ -178,6 +178,7 @@ class SettingsPage(Page):
 
     def _spin_percent(self, field: str) -> QDoubleSpinBox:
         spin = QDoubleSpinBox()
+        spin.setButtonSymbols(QDoubleSpinBox.ButtonSymbols.NoButtons)
         spin.setRange(20, 100)
         spin.setDecimals(0)
         spin.setSingleStep(5)
@@ -206,10 +207,11 @@ class SettingsPage(Page):
         self.hotkey_note.clear()
         self._set(field, edit.text())
 
-    def show_failed_hotkeys(self, failed: list[str]) -> None:
-        if failed:
-            names = ", ".join(failed)
-            self.hotkey_note.setText(tr("Otro programa ya usa este atajo: {names}", names=names))
+    def _show_failed_hotkeys(self) -> None:
+        names = ", ".join(self.controller.failed_hotkeys)
+        self.hotkey_note.setText(
+            tr("Otro programa ya usa este atajo: {names}", names=names) if names else ""
+        )
 
     def _pick_log(self) -> None:
         start = self.controller.log_path()
@@ -320,9 +322,7 @@ class DiagnosticsPage(Page):
             )
         )
         self.body.addStretch()
-        controller.source_changed.connect(self.refresh)
-        controller.selected_changed.connect(self.refresh)
-        self.refresh()
+        self.update_on(self.refresh, controller.source_changed, controller.selected_changed)
 
     def refresh(self) -> None:
         r = self.controller.report
