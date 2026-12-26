@@ -29,6 +29,8 @@ _GRACE = timedelta(seconds=1)
 # An unlabelled hit between allies this long after the cast is not credited to the caster.
 _CAST_WINDOW = timedelta(seconds=4)
 _REWARD_WINDOW = timedelta(seconds=5)
+# The kill that ends a fight gets no death line of its own.
+_FINAL_HIT_WINDOW = timedelta(seconds=3)
 
 Listener = Callable[[Combat, CombatEvent], None]
 
@@ -258,6 +260,13 @@ class CombatTracker:
         ]
         if enemies and all(session.deaths.get(e.name, 0) >= e.count for e in enemies):
             return Outcome.VICTORY
+        last = next(
+            (e for e in reversed(session.combat.events) if e.type is EventType.DAMAGE_DEALT), None
+        )
+        if last and at - last.time <= _FINAL_HIT_WINDOW:
+            for enemy in enemies:
+                if enemy.name == last.target and session.deaths.get(enemy.name, 0) < enemy.count:
+                    return Outcome.VICTORY
         return Outcome.UNKNOWN
 
     # -- records ------------------------------------------------------------------
