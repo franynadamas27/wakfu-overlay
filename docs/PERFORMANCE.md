@@ -7,6 +7,7 @@ Python 3.12, running from source, with simulated fights and without the game run
 |---|---|---|
 | Idle CPU below 1 % | 0.26 % of one core (0.02 % of the processor) | Yes |
 | Memory below 200 MB | 197 MB with only the overlay (`--tray`) | Barely |
+| | 165 MB in the built executable with `--tray` |  Yes |
 | | 277 MB after opening the dashboard | **No** |
 | Overlay latency below 250 ms | median 199 ms, 95th percentile 205 ms, maximum 235 ms | Yes |
 
