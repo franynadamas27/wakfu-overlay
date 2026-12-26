@@ -188,7 +188,7 @@ class OverlayPanel(QWidget):
     def refresh(self) -> None:
         engine, metric = self.engine, self.current_metric
         theme = self.controller.theme
-        self.title.setText(labels.metric_name(metric))
+        self.title.setText(labels.metric_short_name(metric))
         active = engine is not None and engine.combat.state is CombatState.ACTIVE
         dot = theme["accent"] if active else theme["border"]
         self.dot.setStyleSheet(f"background: {dot}; border-radius: 4px;")

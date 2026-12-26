@@ -54,8 +54,8 @@ class DemoFight:
         self._buffs: dict[str, dict[str, float]] = {}
         self._reductions: dict[str, dict[str, float]] = {}
         self._critical = False
-        self._boss = _Fighter(BOSS, 130_000)
-        self._minion = _Fighter(MINION, 45_000)
+        self._boss = _Fighter(BOSS, 16_000 * self.rounds)
+        self._minion = _Fighter(MINION, 5_600 * self.rounds)
 
     # -- line helpers -------------------------------------------------------------
 

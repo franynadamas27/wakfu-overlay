@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
 import pyqtgraph as pg
-from pyqtgraph.exporters import SVGExporter
 from PySide6.QtCore import QPointF, Qt, Signal
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
@@ -69,6 +69,27 @@ def ramp(theme: Theme) -> list[tuple[int, int, int]]:
     return [(c.red(), c.green(), c.blue()) for c in (low, high)]
 
 
+class _ClockAxis(pg.AxisItem):  # type: ignore[misc]
+    """Bottom axis that can show seconds as minutes and seconds."""
+
+    clocked = False
+
+    def tickStrings(self, values, scale, spacing):  # type: ignore[no-untyped-def]
+        if self.clocked:
+            return [labels.clock(v) if v >= 0 else "" for v in values]
+        return super().tickStrings(values, scale, spacing)
+
+
+class _Plot(pg.PlotWidget):  # type: ignore[misc]
+    """Zooms with Ctrl+wheel; the plain wheel keeps scrolling the page."""
+
+    def wheelEvent(self, event) -> None:  # type: ignore[no-untyped-def]
+        if event.modifiers() & Qt.KeyboardModifier.ControlModifier:
+            super().wheelEvent(event)
+        else:
+            event.ignore()
+
+
 class ChartView(QWidget):
     item_clicked = Signal(str)
 
@@ -82,11 +103,14 @@ class ChartView(QWidget):
         self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground)
         self.title = QLabel()
         self.title.setObjectName("section")
+        self.title.setMinimumWidth(60)
         self.legend = QHBoxLayout()
         self.legend.setSpacing(10)
         reset = QToolButton()
         reset.setText(tr("Restaurar"))
-        reset.setToolTip(tr("Volver a la vista original"))
+        reset.setToolTip(
+            tr("Volver a la vista original. Ctrl + rueda amplía y arrastrar desplaza.")
+        )
         reset.clicked.connect(self.reset)
         export = QToolButton()
         export.setText(tr("Exportar"))
@@ -101,7 +125,8 @@ class ChartView(QWidget):
         top.addWidget(reset)
         top.addWidget(export)
 
-        self.plot = pg.PlotWidget(background=theme["panel"])
+        self.bottom = _ClockAxis("bottom")
+        self.plot = _Plot(background=theme["panel"], axisItems={"bottom": self.bottom})
         self.plot.setMenuEnabled(False)
         self.plot.hideButtons()
         self.plot.setMinimumHeight(height)
@@ -168,8 +193,17 @@ class ChartView(QWidget):
         self._draw()
 
     def reset(self) -> None:
-        self.plot.getPlotItem().enableAutoRange()
-        self.plot.getPlotItem().autoRange(padding=0.03)
+        item, chart = self.plot.getPlotItem(), self.chart
+        if chart is None or chart.empty:
+            return
+        item.enableAutoRange()
+        item.autoRange(padding=0.03)
+        # Magnitudes start at zero, otherwise small differences look dramatic.
+        if chart.kind is Kind.BARS:
+            item.setXRange(0, max(chart.series[0].y) * 1.14 or 1, padding=0)
+        elif chart.kind in (Kind.LINES, Kind.GROUPED):
+            top = max((max(s.y) for s in chart.series if s.y), default=0)
+            item.setYRange(0, top * 1.06 or 1, padding=0)
 
     def _draw(self) -> None:
         chart = self.chart
@@ -182,9 +216,8 @@ class ChartView(QWidget):
             return
         self.stack.setCurrentWidget(self.plot)
         item.invertY(chart.kind in (Kind.BARS, Kind.TIMELINE, Kind.HEATMAP))
-        item.showGrid(
-            x=chart.kind is Kind.BARS, y=chart.kind in (Kind.LINES, Kind.GROUPED), alpha=0.12
-        )
+        item.showGrid(x=False, y=chart.kind in (Kind.LINES, Kind.GROUPED), alpha=0.12)
+        self.bottom.clocked = chart.kind is Kind.TIMELINE or chart.id == "cumulative"
         for side in ("left", "bottom"):
             axis = item.getAxis(side)
             axis.setTicks(None)
@@ -217,7 +250,7 @@ class ChartView(QWidget):
         self._ticks(item, "left", [category_name(n) for n in chart.categories])
 
     def _lines(self, chart: Chart, item: pg.PlotItem) -> None:
-        dots = all(len(s.x) <= 40 for s in chart.series)
+        dots = chart.id != "cumulative" and all(len(s.x) <= 40 for s in chart.series)
         for index, series in enumerate(chart.series):
             if series.name in self._hidden:
                 continue
@@ -350,6 +383,11 @@ class ChartView(QWidget):
     def export(self, path: Path) -> None:
         self.tip.hide()
         if path.suffix.lower() == ".svg":
-            SVGExporter(self.plot.getPlotItem()).export(str(path))
+            # pyqtgraph's own SVG exporter fails on symbols with current Qt versions.
+            from wakfu_insights.export.static_charts import save_chart
+
+            assert self.chart
+            shown = tuple(s for s in self.chart.series if s.name not in self._hidden)
+            save_chart(replace(self.chart, series=shown), path, self.theme, self.colors)
         else:
             self.grab().save(str(path))

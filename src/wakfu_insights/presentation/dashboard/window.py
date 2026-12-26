@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
+from typing import cast
+
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QCloseEvent
 from PySide6.QtWidgets import QHBoxLayout, QListWidget, QMainWindow, QStackedWidget, QWidget
@@ -16,37 +19,32 @@ from .system import DiagnosticsPage, SettingsPage
 
 
 class Dashboard(QMainWindow):
+    """Pages are built the first time they are opened, to keep memory low."""
+
     def __init__(self, controller: AppController) -> None:
         super().__init__()
+        self.controller = controller
         self.setWindowTitle("Wakfu Combat Insights")
         self.resize(1280, 820)
-        self.summary = SummaryPage(controller)
-        self.live = LivePage(controller)
-        self.history = HistoryPage(controller)
-        self.compare = ComparePage(controller)
-        self.players = PlayersPage(controller)
-        self.globals = GlobalPage(controller)
-        self.settings = SettingsPage(controller)
-        self.diagnostics = DiagnosticsPage(controller)
-        pages: tuple[tuple[str, Page], ...] = (
-            (tr("Resumen"), self.summary),
-            (tr("Combate actual"), self.live),
-            (tr("Historial"), self.history),
-            (tr("Comparador"), self.compare),
-            (tr("Jugadores"), self.players),
-            (tr("Estadísticas globales"), self.globals),
-            (tr("Configuración"), self.settings),
-            (tr("Diagnóstico de datos"), self.diagnostics),
+        self.factories: tuple[tuple[str, Callable[[AppController], Page]], ...] = (
+            (tr("Resumen"), SummaryPage),
+            (tr("Combate actual"), LivePage),
+            (tr("Historial"), HistoryPage),
+            (tr("Comparador"), ComparePage),
+            (tr("Jugadores"), PlayersPage),
+            (tr("Estadísticas globales"), GlobalPage),
+            (tr("Configuración"), SettingsPage),
+            (tr("Diagnóstico de datos"), DiagnosticsPage),
         )
         self.sidebar = QListWidget()
         self.sidebar.setObjectName("sidebar")
         self.sidebar.setFixedWidth(220)
         self.sidebar.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self.stack = QStackedWidget()
-        for name, page in pages:
+        self.pages: dict[object, Page] = {}
+        for name, _ in self.factories:
             self.sidebar.addItem(name)
-            self.stack.addWidget(page)
-        self.sidebar.currentRowChanged.connect(self.stack.setCurrentIndex)
+        self.sidebar.currentRowChanged.connect(self._open_row)
         self.sidebar.setCurrentRow(0)
         root = QWidget()
         layout = QHBoxLayout(root)
@@ -55,19 +53,33 @@ class Dashboard(QMainWindow):
         layout.addWidget(self.sidebar)
         layout.addWidget(self.stack, 1)
         self.setCentralWidget(root)
-        self.history.open_requested.connect(lambda: self.show_page(self.summary))
-        self.history.compare_requested.connect(self._compare)
 
-    def show_page(self, page: QWidget | None = None) -> None:
-        if page is not None:
-            self.sidebar.setCurrentRow(self.stack.indexOf(page))
+    def page[P: Page](self, kind: type[P]) -> P:
+        page = self.pages.get(kind)
+        if page is None:
+            page = self.pages[kind] = kind(self.controller)  # type: ignore[arg-type]
+            self.stack.addWidget(page)
+            if isinstance(page, HistoryPage):
+                page.open_requested.connect(lambda: self.show_page(SummaryPage))
+                page.replay_requested.connect(lambda: self.show_page(LivePage))
+                page.compare_requested.connect(self._compare)
+        return cast(P, page)
+
+    def _open_row(self, row: int) -> None:
+        kind = cast(type[Page], self.factories[row][1])
+        self.stack.setCurrentWidget(self.page(kind))
+
+    def show_page(self, kind: type[Page] | None = None) -> None:
+        if kind is not None:
+            kinds = [factory for _, factory in self.factories]
+            self.sidebar.setCurrentRow(kinds.index(kind))
         self.showNormal() if self.isMinimized() else self.show()
         self.raise_()
         self.activateWindow()
 
     def _compare(self, ids: list[str]) -> None:
-        self.compare.compare(ids)
-        self.show_page(self.compare)
+        self.page(ComparePage).compare(ids)
+        self.show_page(ComparePage)
 
     def closeEvent(self, event: QCloseEvent) -> None:
         # The overlay and the tray icon keep running.

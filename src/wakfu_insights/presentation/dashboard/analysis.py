@@ -138,8 +138,7 @@ class SummaryPage(Page):
         self.tabs.addTab(self.effects, tr("Efectos"))
         self.timeline = TimelineTab(controller)
         self.tabs.addTab(self.timeline, tr("Cronología"))
-        controller.selected_changed.connect(self.refresh)
-        self.refresh()
+        self.update_on(self.refresh, controller.selected_changed)
 
     def refresh(self) -> None:
         engine = self.controller.selected
@@ -453,10 +452,12 @@ class LivePage(Page):
         self.chart = ChartView(controller.theme, 320)
         self.body.addWidget(self.chart)
         self.body.addStretch()
-        controller.stats_changed.connect(self.refresh)
-        controller.live_combat_changed.connect(self.refresh)
-        controller.source_changed.connect(self.refresh)
-        self.refresh()
+        self.update_on(
+            self.refresh,
+            controller.stats_changed,
+            controller.live_combat_changed,
+            controller.source_changed,
+        )
 
     def _pause(self) -> None:
         if self.controller.replay:
@@ -518,8 +519,7 @@ class PlayersPage(Page):
         self.choice.currentIndexChanged.connect(lambda _: self._draw())
         self.body.addWidget(self.info)
         self.body.addWidget(self.choice, 0, Qt.AlignmentFlag.AlignLeft)
-        self.facts = Table([tr("Estadística"), tr("Valor"), tr("Dato")])
-        self.facts.setSortingEnabled(False)
+        self.facts = Table([tr("Estadística"), tr("Valor"), tr("Dato")], sortable=False)
         self.facts.setMinimumHeight(560)
         self.body.addWidget(self.facts)
         grid = QGridLayout()
@@ -530,7 +530,7 @@ class PlayersPage(Page):
         self.spells = Table([tr("Hechizo"), tr("Lanzamientos"), tr("Daño"), tr("Daño medio")])
         self.spells.setMinimumHeight(300)
         self.body.addWidget(self.spells)
-        controller.selected_changed.connect(self.load)
+        self.update_on(self.load, controller.selected_changed)
         self.load()
 
     def load(self) -> None:

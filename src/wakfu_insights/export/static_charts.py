@@ -81,10 +81,12 @@ def draw(chart: Chart, axes: Axes, theme: Theme, colors: Mapping[str, str]) -> N
     axes.grid(axis="y", color=theme["border"], linewidth=0.6, alpha=0.6)
     axes.set_axisbelow(True)
     if chart.kind is Kind.LINES:
+        dots = chart.id != "cumulative"
         for index, series in enumerate(chart.series):
             axes.plot(
                 series.x, series.y, color=color(series.name, index), linewidth=2,
-                marker="o" if len(series.x) <= 40 else None, markersize=5, label=series.name,
+                marker="o" if dots and len(series.x) <= 40 else None, markersize=5,
+                label=series.name,
             )  # fmt: skip
         if chart.id == "cumulative":
             axes.xaxis.set_major_formatter(FuncFormatter(lambda v, _: labels.clock(max(0, v))))
@@ -97,6 +99,7 @@ def draw(chart: Chart, axes: Axes, theme: Theme, colors: Mapping[str, str]) -> N
             )
         axes.set_xticks(range(len(chart.categories)), chart.categories)
         axes.set_xlabel(tr("Ronda"), color=theme["muted"])
+    axes.set_ylim(bottom=0)
     if len(chart.series) > 1:
         axes.legend(frameon=False, labelcolor=theme["text"], ncols=3, fontsize=8, loc="best")
 

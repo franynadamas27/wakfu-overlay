@@ -106,3 +106,13 @@ def test_settings_survive_and_recover_from_corruption(tmp_path: Path) -> None:
     store.path.write_text("{broken")
     assert store.load() == Settings()
     assert (tmp_path / "settings.invalid.json").exists()
+
+
+def test_head_constant_matches_the_migrations() -> None:
+    from alembic.script import ScriptDirectory
+
+    from wakfu_insights.application.settings import resource_dir
+    from wakfu_insights.storage.repository import HEAD
+
+    scripts = ScriptDirectory(str(resource_dir() / "storage" / "migrations"))
+    assert scripts.get_current_head() == HEAD

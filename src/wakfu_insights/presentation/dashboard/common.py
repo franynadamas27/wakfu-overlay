@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 
-from PySide6.QtCore import Qt
-from PySide6.QtGui import QColor
+from PySide6.QtCore import Qt, SignalInstance
+from PySide6.QtGui import QColor, QShowEvent
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QFrame,
@@ -35,8 +35,9 @@ class SortItem(QTableWidgetItem):
 
 
 class Table(QTableWidget):
-    def __init__(self, headers: Sequence[str], multi: bool = False) -> None:
+    def __init__(self, headers: Sequence[str], multi: bool = False, sortable: bool = True) -> None:
         super().__init__(0, len(headers))
+        self._sortable = sortable
         self.setHorizontalHeaderLabels(list(headers))
         self.verticalHeader().hide()
         self.setShowGrid(False)
@@ -49,7 +50,8 @@ class Table(QTableWidget):
         header.setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
         header.setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
         header.setHighlightSections(False)
-        self.setSortingEnabled(True)
+        header.setMinimumSectionSize(70)
+        self.setSortingEnabled(sortable)
 
     def fill(
         self, rows: Sequence[Sequence[str | tuple[str, float]]], ids: Sequence[str] = ()
@@ -63,7 +65,7 @@ class Table(QTableWidget):
                 if c == 0 and ids:
                     item.setData(Qt.ItemDataRole.UserRole, ids[r])
                 self.setItem(r, c, item)
-        self.setSortingEnabled(True)
+        self.setSortingEnabled(self._sortable)
 
     def selected_ids(self) -> list[str]:
         rows = sorted({index.row() for index in self.selectedIndexes()})
@@ -80,6 +82,7 @@ class Page(QWidget):
     def __init__(self, title: str) -> None:
         super().__init__()
         self.setObjectName("page")
+        self._stale: dict[Callable[[], None], None] = {}
         self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground)
         content = QWidget()
         self.body = QVBoxLayout(content)
@@ -90,10 +93,30 @@ class Page(QWidget):
         area = QScrollArea()
         area.setWidgetResizable(True)
         area.setFrameShape(QFrame.Shape.NoFrame)
+        area.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         area.setWidget(content)
         outer = QVBoxLayout(self)
         outer.setContentsMargins(0, 0, 0, 0)
         outer.addWidget(area)
+
+    def update_on(self, action: Callable[[], None], *signals: SignalInstance) -> None:
+        """Run ``action`` now and after each signal, but only do the work while visible."""
+
+        def react() -> None:
+            if self.isVisible():
+                action()
+            else:
+                self._stale[action] = None
+
+        for signal in signals:
+            signal.connect(react)
+        action()
+
+    def showEvent(self, event: QShowEvent) -> None:
+        super().showEvent(event)
+        pending, self._stale = self._stale, {}
+        for action in pending:
+            action()
 
 
 def label(text: str = "", kind: str = "", wrap: bool = False) -> QLabel:
@@ -117,6 +140,10 @@ class StatCard(QFrame):
         layout.addWidget(caption)
         layout.addWidget(self.value)
         layout.addWidget(self.note)
+        layout.addStretch()
+        # Let the row shrink with the window instead of forcing a horizontal scroll.
+        caption.setMinimumWidth(60)
+        caption.setToolTip(title)
 
     def set(self, value: str, note: str = "") -> None:
         self.value.setText(value)

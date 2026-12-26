@@ -155,6 +155,7 @@ class AppController(QObject):
     source_changed = Signal()
     settings_changed = Signal()
     imported = Signal(int, int)
+    hotkeys_changed = Signal()
 
     def __init__(self, repository: CombatRepository, store: SettingsStore) -> None:
         super().__init__()
@@ -166,6 +167,7 @@ class AppController(QObject):
         self.selected: StatsEngine | None = None
         self.replay: ReplayController | None = None
         self.report = SourceReport()
+        self.failed_hotkeys: list[str] = []
         self._worker: LogWorker | None = None
         self._importer: ImportWorker | None = None
         self._clock = time.monotonic()
