@@ -46,6 +46,17 @@ def test_defeat_when_every_player_is_down() -> None:
     assert combat.outcome is Outcome.DEFEAT
 
 
+def test_victory_when_the_fight_ends_on_the_killing_blow() -> None:
+    hit = [
+        chat("20:00:01", "Yop lanza el hechizo Espada."),
+        chat("20:00:02", "Boss: -50 PdV (fuego)"),
+    ]
+    (combat,) = run([*roster(), *hit, end("20:00:03")])
+    assert combat.outcome is Outcome.VICTORY
+    (later,) = run([*roster(), *hit, end("20:00:30")])
+    assert later.outcome is Outcome.UNKNOWN
+
+
 def test_unfinished_fight_is_flagged_incomplete() -> None:
     (combat,) = run([*roster(), chat("20:00:01", "Yop lanza el hechizo Espada.")])
     assert combat.state is CombatState.INCOMPLETE
