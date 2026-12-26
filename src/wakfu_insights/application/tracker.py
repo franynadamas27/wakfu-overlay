@@ -75,8 +75,8 @@ class CombatTracker:
     ) -> None:
         self.source_name = source_name
         self.origin = origin
-        self._on_event = on_event
-        self._on_finished = on_finished
+        self.on_event = on_event
+        self.on_finished = on_finished
         self._session: _Session | None = None
         # Joins of another fight that appear while the current one is still open.
         self._parked: dict[str, list[tuple[datetime, r.FighterJoined]]] = {}
@@ -222,8 +222,8 @@ class CombatTracker:
             )
         self._session = None
         self._last_end = (session.fight_id, at)
-        if session.started and self._on_finished:
-            self._on_finished(combat)
+        if session.started and self.on_finished:
+            self.on_finished(combat)
         parked, self._parked = self._parked, {}
         for joins in parked.values():
             for moment, record in joins:
@@ -533,5 +533,5 @@ class CombatTracker:
             **fields,
         )
         s.combat.events.append(event)
-        if self._on_event:
-            self._on_event(s.combat, event)
+        if self.on_event:
+            self.on_event(s.combat, event)
