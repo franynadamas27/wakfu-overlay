@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from collections.abc import Iterator
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -116,3 +117,10 @@ def test_head_constant_matches_the_migrations() -> None:
 
     scripts = ScriptDirectory(str(resource_dir() / "storage" / "migrations"))
     assert scripts.get_current_head() == HEAD
+
+
+def test_example_settings_are_valid() -> None:
+    path = Path(__file__).parents[2] / "settings.example.json"
+    known = set(Settings.model_fields)
+    assert set(json.loads(path.read_text(encoding="utf-8"))) <= known
+    assert len(Settings.model_validate_json(path.read_text(encoding="utf-8")).panels) == 2
