@@ -28,6 +28,8 @@ from wakfu_insights.i18n import tr
 from wakfu_insights.presentation import labels
 from wakfu_insights.presentation.themes.theme import Theme
 
+_LEGEND_CHARS = 48
+MIN_ROWS = 5  # so that one or two bars do not fill the whole chart
 _ELEMENT_IDS = {"fire", "water", "earth", "air", "light", "stasis", "neutral"}
 _CHART_TOKEN = {
     "reductions": "resistance", "buffs": "offensive", "damage_spells": "damage",
@@ -104,8 +106,9 @@ class ChartView(QWidget):
         self.title = QLabel()
         self.title.setObjectName("section")
         self.title.setMinimumWidth(60)
-        self.legend = QHBoxLayout()
-        self.legend.setSpacing(10)
+        self.legend = QVBoxLayout()
+        self.legend.setSpacing(4)
+        self._legend_boxes: list[QCheckBox] = []
         reset = QToolButton()
         reset.setText(tr("Restaurar"))
         reset.setToolTip(
@@ -169,12 +172,17 @@ class ChartView(QWidget):
         return QColor(self.theme[token] if token else self.theme.slot(index))
 
     def _fill_legend(self) -> None:
+        for old in self._legend_boxes:
+            old.deleteLater()
+        self._legend_boxes = []
         while item := self.legend.takeAt(0):
-            if widget := item.widget():
-                widget.deleteLater()
+            if row := item.layout():
+                row.deleteLater()
         assert self.chart
-        if self.chart.kind not in (Kind.LINES, Kind.GROUPED) or len(self.chart.series) < 2:
+        single = len(self.chart.series) < 2 and self.chart.kind is not Kind.GROUPED
+        if single or self.chart.kind not in (Kind.LINES, Kind.GROUPED):
             return
+        used = _LEGEND_CHARS
         for index, series in enumerate(self.chart.series):
             box = QCheckBox(series.name)
             box.setChecked(series.name not in self._hidden)
@@ -185,8 +193,15 @@ class ChartView(QWidget):
                 f"QCheckBox::indicator:checked {{ background: {color}; }}"
             )
             box.toggled.connect(lambda on, name=series.name: self._toggle(name, on))
-            self.legend.addWidget(box)
-        self.legend.addStretch()
+            self._legend_boxes.append(box)
+            used += len(series.name) + 5
+            if used > _LEGEND_CHARS:  # wrap, so long names never widen the page
+                used = len(series.name) + 5
+                line = QHBoxLayout()
+                line.setSpacing(10)
+                line.addStretch()
+                self.legend.addLayout(line)
+            line.insertWidget(line.count() - 1, box)
 
     def _toggle(self, name: str, on: bool) -> None:
         (self._hidden.discard if on else self._hidden.add)(name)
@@ -201,6 +216,7 @@ class ChartView(QWidget):
         # Magnitudes start at zero, otherwise small differences look dramatic.
         if chart.kind is Kind.BARS:
             item.setXRange(0, max(chart.series[0].y) * 1.14 or 1, padding=0)
+            item.setYRange(-0.5, max(len(chart.categories), MIN_ROWS) - 0.5, padding=0)
         elif chart.kind in (Kind.LINES, Kind.GROUPED):
             top = max((max(s.y) for s in chart.series if s.y), default=0)
             item.setYRange(0, top * 1.06 or 1, padding=0)
@@ -250,6 +266,9 @@ class ChartView(QWidget):
         self._ticks(item, "left", [category_name(n) for n in chart.categories])
 
     def _lines(self, chart: Chart, item: pg.PlotItem) -> None:
+        longest = max((len(s.x) for s in chart.series), default=0)
+        if chart.id != "cumulative" and longest <= 15:
+            self.bottom.setTicks([[(i, str(i)) for i in range(1, longest + 1)]])
         dots = chart.id != "cumulative" and all(len(s.x) <= 40 for s in chart.series)
         for index, series in enumerate(chart.series):
             if series.name in self._hidden:

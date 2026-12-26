@@ -1,0 +1,27 @@
+{
+  "language": "es",
+  "theme": "dark",
+  "colorblind": false,
+  "font_size": 14,
+  "animations": true,
+  "refresh_ms": 200,
+  "overlay_opacity": 0.88,
+  "overlay_max_rows": 8,
+  "panels": [
+    { "metric": "damage", "x": 60, "y": 120, "width": 300, "height": 250, "compact": false },
+    { "metric": "resistance", "x": 60, "y": 390, "width": 300, "height": 200, "compact": false }
+  ],
+  "hotkey_toggle": "Ctrl+Alt+W",
+  "hotkey_click_through": "Ctrl+Alt+E",
+  "merge_summons": true,
+  "show_enemies": false,
+  "player_colors": { "Filobravo": "#e76624" },
+  "log_path": null,
+  "follow_from_end": true,
+  "autosave": true,
+  "keep_days": 0,
+  "support_profile": {
+    "base_damage_inflicted": { "Filobravo": 350 },
+    "base_resistance": { "Coloso de Práctica": 400 }
+  }
+}

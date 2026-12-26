@@ -1,0 +1,21 @@
+name: Suggestion / Sugerencia
+description: An idea to improve the application / Una idea para mejorar la aplicación
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to be able to do? / ¿Qué quieres poder hacer?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How would you solve it? / ¿Cómo lo resolverías?
+  - type: checkboxes
+    id: passive
+    attributes:
+      label: Scope / Alcance
+      options:
+        - label: It does not need memory reading, packet capture, injection or automation / No necesita leer memoria, capturar paquetes, inyectar ni automatizar
+          required: true

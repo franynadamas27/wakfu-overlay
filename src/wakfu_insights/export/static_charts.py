@@ -21,6 +21,7 @@ from wakfu_insights.presentation import labels
 from wakfu_insights.presentation.themes.theme import Theme
 from wakfu_insights.presentation.widgets.chart_view import (
     _CHART_TOKEN,
+    MIN_ROWS,
     category_name,
     chart_title,
 )
@@ -54,7 +55,7 @@ def draw(chart: Chart, axes: Axes, theme: Theme, colors: Mapping[str, str]) -> N
             positions, values, 0.62, color=[color(n, i) for i, n in enumerate(chart.categories)]
         )
         axes.set_yticks(positions, names)
-        axes.invert_yaxis()
+        axes.set_ylim(max(len(names), MIN_ROWS) - 0.5, -0.5)
         axes.xaxis.set_visible(False)
         axes.set_xlim(0, max(values) * 1.15)
         for index, value in enumerate(values):
@@ -100,7 +101,7 @@ def draw(chart: Chart, axes: Axes, theme: Theme, colors: Mapping[str, str]) -> N
         axes.set_xticks(range(len(chart.categories)), chart.categories)
         axes.set_xlabel(tr("Ronda"), color=theme["muted"])
     axes.set_ylim(bottom=0)
-    if len(chart.series) > 1:
+    if len(chart.series) > 1 or chart.kind is Kind.GROUPED:
         axes.legend(frameon=False, labelcolor=theme["text"], ncols=3, fontsize=8, loc="best")
 
 

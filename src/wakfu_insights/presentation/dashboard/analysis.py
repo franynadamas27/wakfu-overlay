@@ -265,7 +265,9 @@ class EffectTab(QWidget):
                 tr("Exposición (puntos × turnos)"), tr("Sin final observado"),
             ]
         )  # fmt: skip
-        self.table.setMinimumHeight(220)
+        self.table.setFixedHeight(260)
+        header = self.table.horizontalHeader()
+        header.setSectionResizeMode(0, header.ResizeMode.ResizeToContents)
         layout = QVBoxLayout(self)
         layout.setContentsMargins(0, 10, 0, 0)
         layout.addWidget(label(tr("Reducción de resistencias"), "section"))

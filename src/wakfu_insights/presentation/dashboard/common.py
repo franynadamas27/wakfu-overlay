@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (
     QHeaderView,
     QLabel,
     QScrollArea,
+    QSizePolicy,
     QTableWidget,
     QTableWidgetItem,
     QVBoxLayout,
@@ -141,11 +142,11 @@ class StatCard(QFrame):
         layout.addWidget(self.value)
         layout.addWidget(self.note)
         layout.addStretch()
+        self.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Maximum)
         # Let the row shrink with the window instead of forcing a horizontal scroll.
         caption.setMinimumWidth(60)
         caption.setToolTip(title)
 
     def set(self, value: str, note: str = "") -> None:
         self.value.setText(value)
-        self.note.setText(note)
-        self.note.setVisible(bool(note))
+        self.note.setText(note or " ")  # keeps every card the same height
