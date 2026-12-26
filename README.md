@@ -69,7 +69,8 @@ is labelled as observed, inferred, estimated or unknown. See
 Known limits:
 
 - Enemy health, base resistances, difficulty, Stasis level and dungeon are not in the log.
-- "Damage from support" needs values you enter yourself, and remains an estimate.
+- "Damage from support" needs the % damage inflicted of each character, which you enter yourself, and
+  uses monster resistances from the [Wakfu wiki](https://wakfu.wiki.gg). It remains an estimate.
 - Two fighters with the same name cannot be told apart and are added together.
 - Armor that was absorbed and healing beyond full health are not in the log.
 

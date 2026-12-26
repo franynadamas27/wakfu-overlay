@@ -7,6 +7,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (
     QApplication,
@@ -27,12 +28,14 @@ from PySide6.QtWidgets import (
 
 from wakfu_insights import __version__
 from wakfu_insights.analytics.engine import Metric
+from wakfu_insights.domain.events import Team
 from wakfu_insights.i18n import LANGUAGES, tr
 from wakfu_insights.platform import windows
 from wakfu_insights.presentation import labels
 from wakfu_insights.presentation.controller import AppController
 
 from .common import Page, Table, label
+from .monster_picker import MonsterPicker, resistance_text
 
 
 class SettingsPage(Page):
@@ -120,28 +123,52 @@ class SettingsPage(Page):
         self.body.addWidget(
             label(
                 tr(
-                    "El registro no incluye los % de daños infligidos ni las resistencias base. "
-                    "Si los introduces aquí, se estimará el daño adicional que aporta cada soporte."
+                    "Para estimar el daño que aporta cada soporte, escribe el % de daños "
+                    "infligidos que muestra la ficha de cada personaje. Las resistencias de los "
+                    "enemigos salen de la wiki de Wakfu; si un enemigo no se reconoce, elige su "
+                    "monstruo."
                 ),
                 "muted",
                 wrap=True,
             )
         )
-        self.profile = QTableWidget(0, 3)
+        self._enemies: set[str] = set()
+        self.profile = QTableWidget(0, 4)
         self.profile.setHorizontalHeaderLabels(
-            [tr("Nombre"), tr("% de daños infligidos"), tr("Resistencia (puntos)")]
+            [
+                tr("Nombre"),
+                tr("% de daños infligidos"),
+                tr("Resistencia (puntos)"),
+                tr("Resistencias según la wiki"),
+            ]
         )
         self.profile.horizontalHeader().setStretchLastSection(True)
-        self.profile.setColumnWidth(0, 260)
-        self.profile.setColumnWidth(1, 200)
+        self.profile.setColumnWidth(0, 200)
+        self.profile.setColumnWidth(1, 170)
+        self.profile.setColumnWidth(2, 160)
         self.profile.setMinimumHeight(220)
         self.body.addWidget(self.profile)
         save = QPushButton(tr("Guardar valores"))
         save.clicked.connect(self._save_profile)
         buttons = QHBoxLayout()
+        self.pick_monster = QPushButton(tr("Elegir monstruo…"))
+        self.pick_monster.setEnabled(False)
+        self.pick_monster.clicked.connect(self._pick_monster)
+        self.profile.currentCellChanged.connect(self._profile_row_changed)
         buttons.addWidget(save)
+        buttons.addWidget(self.pick_monster)
         buttons.addStretch()
         self.body.addLayout(buttons)
+        self.body.addWidget(
+            label(
+                tr(
+                    "Datos de monstruos: wakfu.wiki.gg, CC BY-SA 4.0. Los escriben jugadores y "
+                    "pueden contener errores. Un valor escrito a mano tiene prioridad."
+                ),
+                "muted",
+                wrap=True,
+            )
+        )
         self.update_on(self._load_colors, controller.selected_changed)
         self.update_on(self._load_profile, controller.selected_changed)
         self.update_on(self._show_failed_hotkeys, controller.hotkeys_changed)
@@ -257,7 +284,13 @@ class SettingsPage(Page):
         profile = self.controller.settings.support_profile
         engine = self.controller.selected
         names = dict.fromkeys(engine.combat.entities) if engine else {}
-        names |= dict.fromkeys([*profile.base_damage_inflicted, *profile.base_resistance])
+        names |= dict.fromkeys(
+            [*profile.base_damage_inflicted, *profile.base_resistance, *profile.monster]
+        )
+        self._enemies = set(profile.monster)
+        if engine:
+            entities = engine.combat.entities.values()
+            self._enemies |= {e.name for e in entities if e.team is Team.ENEMY}
         self.profile.setRowCount(len(names))
         for row, name in enumerate(names):
             self.profile.setItem(row, 0, QTableWidgetItem(name))
@@ -268,6 +301,32 @@ class SettingsPage(Page):
                 self.profile.setItem(
                     row, column, QTableWidgetItem("" if value is None else f"{value:g}")
                 )
+            found = profile.monster_for(name) if name in self._enemies else None
+            missing = tr("Sin reconocer") if name in self._enemies else ""
+            cell = QTableWidgetItem(resistance_text(found) if found else missing)
+            cell.setFlags(cell.flags() & ~Qt.ItemFlag.ItemIsEditable)
+            cell.setToolTip(cell.text())
+            self.profile.setItem(row, 3, cell)
+
+    def _profile_row_changed(self, row: int, *_: int) -> None:
+        name = self.profile.item(row, 0)
+        self.pick_monster.setEnabled(name is not None and name.text() in self._enemies)
+
+    def _pick_monster(self) -> None:
+        cell = self.profile.item(self.profile.currentRow(), 0)
+        if cell is None:
+            return
+        name = cell.text()
+        profile = self.controller.settings.support_profile
+        picker = MonsterPicker(name, profile.monster_for(name), self)
+        if picker.exec():
+            self.set_monster(name, picker.chosen())
+
+    def set_monster(self, name: str, chosen: str) -> None:
+        """Remember the wiki page of an enemy; an empty text means none."""
+        self.controller.settings.support_profile.monster[name] = chosen
+        self._save_profile()
+        self._load_profile()
 
     def _save_profile(self) -> None:
         profile = self.controller.settings.support_profile

@@ -7,8 +7,9 @@ Formula (https://wakfu.wiki.gg/wiki/Damage, revision of June 2026)::
 
 For a hit, base, mastery, orientation and critical cancel out in the ratio between the
 observed and the counterfactual damage, so only the attacker's total damage inflicted (DI)
-and the target's flat resistance are needed. The log contains neither. Both must come from
-a profile entered by the user (or from the simulator); without them nothing is estimated.
+and the target's flat resistance are needed. The log contains neither. The first comes from
+a profile entered by the user (or the simulator). The second comes from the same profile or,
+failing that, from the bundled wiki data. Without both nothing is estimated.
 """
 
 from __future__ import annotations
@@ -19,9 +20,10 @@ from math import factorial
 
 from pydantic import BaseModel, Field
 
-from wakfu_insights.domain.events import CombatEvent, EventType, Quality, Stat
+from wakfu_insights.domain.events import CombatEvent, Element, EventType, Quality, Stat
 
 from .effects import EffectLedger, Interval
+from .monsters import Monster, find, monsters
 
 FORMULA_VERSION = "wiki-2026-06"
 RESISTANCE_CAP = 0.90
@@ -33,7 +35,18 @@ class SupportProfile(BaseModel):
     """Values the log does not contain."""
 
     base_damage_inflicted: dict[str, float] = Field(default_factory=dict)  # percent
-    base_resistance: dict[str, float] = Field(default_factory=dict)  # flat points
+    base_resistance: dict[str, float] = Field(default_factory=dict)  # flat points, wins
+    monster: dict[str, str] = Field(default_factory=dict)  # chosen wiki page; "" for none
+
+    def monster_for(self, name: str) -> Monster | None:
+        chosen = self.monster.get(name)
+        return find(name) if chosen is None else monsters().get(chosen)
+
+    def resistance(self, name: str, element: Element | None) -> float | None:
+        if name in self.base_resistance:
+            return self.base_resistance[name]
+        monster = self.monster_for(name)
+        return monster.resistance.get(element.value) if monster and element else None
 
 
 def resistance_ratio(flat: float) -> float:
@@ -95,7 +108,7 @@ class SupportEstimator:
             return None
         attacker = hit.owner or hit.source
         base_di = self.profile.base_damage_inflicted.get(hit.source)
-        base_resistance = self.profile.base_resistance.get(hit.target)
+        base_resistance = self.profile.resistance(hit.target, hit.secondary_element or hit.element)
         if base_di is None or base_resistance is None:
             return None
 

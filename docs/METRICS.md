@@ -53,8 +53,11 @@ several people helped, the extra is divided with
 order in which they could have helped. The parts always add up to the total.
 
 It needs the base % damage inflicted of the attacker and the base resistance of the target, which
-the log lacks. Enter them in Settings. Without them the metric is "not available". Hits without the
-data are skipped and the covered share is shown. Other modifiers of the game are assumed equal in
+the log lacks. Enter the first in Settings, as shown in the character sheet. Resistances per element
+come from a bundled copy of the [Wakfu wiki](https://wakfu.wiki.gg/wiki/Category:Monsters), written
+by players. Where the wiki gives a range, the middle is used. Few pages have a Spanish name, so an
+enemy is only matched by its exact name; for the rest, choose the monster in Settings once. A value
+typed by hand wins. Without these data the metric is "not available". Hits without the data are skipped and the covered share is shown. Other modifiers of the game are assumed equal in
 both cases, so treat the result as an approximation. It has only been checked with simulated fights.
 
 Do not add this metric to "damage dealt": it is a part of the damage teammates already show.
