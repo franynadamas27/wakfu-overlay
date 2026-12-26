@@ -15,8 +15,8 @@ State in version 0.1.0. "Verified" says how.
 | 4 | History, dashboard, charts, exports | Done. Tests and visual review |
 | 5 | Support estimate | Done with simulated data. **Not validated** against real fights |
 | 6 | Performance | Measured, see [PERFORMANCE.md](PERFORMANCE.md) |
-| 6 | Windows executable and portable ZIP | Built and started on Windows 11 |
-| 6 | Continuous integration and release workflows | Written. State visible in the Actions tab |
+| 6 | Windows executable and portable ZIP | Built and started on Windows 11, and built in CI |
+| 6 | Continuous integration and release workflows | CI passes. The release workflow has **not been run** |
 
 ## Next
 
