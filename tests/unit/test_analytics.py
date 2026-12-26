@@ -5,13 +5,14 @@ import pytest
 from tests.helpers import chat, end, roster, run
 from wakfu_insights.analytics.effects import EffectLedger
 from wakfu_insights.analytics.engine import Metric, StatsEngine
+from wakfu_insights.analytics.monsters import ELEMENTS, SPANISH, find, monsters
 from wakfu_insights.analytics.support import (
     SupportProfile,
     modifier,
     resistance_ratio,
     shapley,
 )
-from wakfu_insights.domain.events import Team
+from wakfu_insights.domain.events import Element, Team
 from wakfu_insights.domain.models import Combat
 from wakfu_insights.simulation.generator import ANIRIPSA, PANDAWA, YOPUKA, demo_profile
 
@@ -157,6 +158,28 @@ def test_support_estimate_by_hand() -> None:
     engine = StatsEngine.replay(combat, profile=profile)
     # Without the buff the hit would have been 1000.
     assert engine.value(Metric.SUPPORT_DAMAGE, "Panda") == pytest.approx(250)
+
+
+def test_support_uses_the_resistance_of_the_element_hit() -> None:
+    profile = SupportProfile(monster={"Boss": "Northern Guard", "Otro": ""})
+    assert profile.resistance("Boss", Element.FIRE) == 410
+    assert profile.resistance("Boss", Element.AIR) == 175
+    assert profile.resistance("Boss", Element.LIGHT) is None
+    assert profile.resistance("guarda norteño", Element.AIR) == 175  # known without choosing
+    assert profile.resistance("Otro", Element.FIRE) is None
+    assert profile.resistance("Nadie", Element.FIRE) is None
+    profile.base_resistance["Boss"] = 50
+    assert profile.resistance("Boss", Element.FIRE) == 50
+
+
+def test_an_enemy_can_be_told_apart_from_a_known_name() -> None:
+    assert SupportProfile(monster={"Tofu": ""}).resistance("Tofu", Element.FIRE) is None
+
+
+def test_bundled_monsters_are_complete() -> None:
+    assert len(monsters()) > 1000
+    assert all(set(m.resistance) == set(ELEMENTS) for m in monsters().values())
+    assert all(find(spanish) for spanish in SPANISH)
 
 
 def test_support_is_unavailable_without_profile(demo: Combat) -> None:

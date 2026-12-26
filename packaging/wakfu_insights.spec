@@ -11,6 +11,7 @@ analysis = Analysis(
     pathex=[str(root / "src")],
     datas=[
         (str(package / "i18n" / "*.json"), "wakfu_insights/i18n"),
+        (str(package / "data" / "*.json"), "wakfu_insights/data"),
         (str(package / "storage" / "migrations"), "wakfu_insights/storage/migrations"),
         (str(root / "LICENSE"), "."),
         (str(root / "THIRD_PARTY_LICENSES.md"), "."),

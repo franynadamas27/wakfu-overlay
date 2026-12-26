@@ -73,7 +73,8 @@ Límites conocidos:
 
 - La vida de los enemigos, sus resistencias base, la dificultad, el Stasis y la mazmorra no
   constan en el registro.
-- El «daño por soporte» necesita valores que introduces tú y sigue siendo una estimación.
+- El «daño por soporte» necesita el % de daños infligidos de cada personaje, que introduces tú, y usa
+  las resistencias de monstruos de la [wiki de Wakfu](https://wakfu.wiki.gg). Es una estimación.
 - Dos luchadores con el mismo nombre no se distinguen y se suman.
 - La armadura absorbida y la curación sobrante no constan en el registro.
 

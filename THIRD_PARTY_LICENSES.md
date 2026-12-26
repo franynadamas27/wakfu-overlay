@@ -25,6 +25,11 @@ Qt is used under the LGPL. In the portable ZIP its libraries are separate files,
 replaced with another compatible build. Sources: <https://download.qt.io> and
 <https://code.qt.io/cgit/pyside/pyside-setup.git>.
 
+`data/monsters.json` is adapted from the [Wakfu Wiki](https://wakfu.wiki.gg/wiki/Category:Monsters)
+and its contributors, under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Only
+names, family, level and resistances were kept, and ranges were replaced by their middle. That file
+stays under CC BY-SA 4.0; the licence of the program does not apply to it.
+
 Icons are original and drawn in `presentation/widgets/icons.py`. Inter and JetBrains Mono are only
 used when they are installed on the computer; they are not bundled.
 

@@ -24,9 +24,10 @@ from wakfu_insights.presentation.dashboard.history import (
     GlobalPage,
     HistoryPage,
 )
+from wakfu_insights.presentation.dashboard.monster_picker import MonsterPicker
 from wakfu_insights.presentation.dashboard.system import DiagnosticsPage, SettingsPage
 from wakfu_insights.presentation.widgets.bar_list import BarItem, BarList
-from wakfu_insights.simulation.generator import DemoFight, demo_combat
+from wakfu_insights.simulation.generator import BOSS, XELOR, DemoFight, demo_combat
 
 
 @pytest.fixture
@@ -215,6 +216,29 @@ def test_support_profile_editor(app: Application) -> None:
     item.setText("350,5")
     page._save_profile()
     assert app.controller.settings.support_profile.base_damage_inflicted[name.text()] == 350.5
+
+
+def test_choosing_the_monster_of_an_enemy(app: Application) -> None:
+    app.controller.select(demo_combat(1, datetime(2026, 1, 1, 20), 3))
+    page = app.dashboard.page(SettingsPage)
+    rows = {page.profile.item(r, 0).text(): r for r in range(page.profile.rowCount())}
+    page.profile.setCurrentCell(rows[BOSS], 0)
+    assert page.pick_monster.isEnabled()
+    page.profile.setCurrentCell(rows[XELOR], 0)
+    assert not page.pick_monster.isEnabled()
+
+    picker = MonsterPicker(BOSS, None)
+    picker.search.setText("northern guard")
+    visible = [r for r in range(picker.list.count()) if not picker.list.item(r).isHidden()]
+    assert len(visible) == 1
+    picker.list.setCurrentRow(visible[0])
+    assert picker.chosen() == "Northern Guard"
+    picker.search.setText("tofu")
+    assert picker.chosen() == ""
+
+    page.set_monster(BOSS, "Northern Guard")
+    assert "Northern Guard" in page.profile.item(rows[BOSS], 3).text()
+    assert app.controller.settings.support_profile.monster[BOSS] == "Northern Guard"
 
 
 def test_chart_tooltip_hide_and_export(app: Application, tmp_path: Path) -> None:
