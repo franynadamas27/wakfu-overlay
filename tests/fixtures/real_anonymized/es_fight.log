@@ -1,0 +1,710 @@
+ INFO 12:48:40,485 [AWT-EventQueue-0] (x:0) - [_FL_] fightId=1000 Cruken polar breed : 2340 [-1001] isControlledByAI=true obstacleId : -1 join the fight at {Point3 : (0, 0, 0)}
+ INFO 12:48:40,485 [AWT-EventQueue-0] (x:0) - [_FL_] fightId=1000 Cruji d'Or breed : 2342 [-1002] isControlledByAI=true obstacleId : -1 join the fight at {Point3 : (0, 0, 0)}
+ INFO 12:48:40,485 [AWT-EventQueue-0] (x:0) - [_FL_] fightId=1000 Cructita breed : 2341 [-1003] isControlledByAI=true obstacleId : -1 join the fight at {Point3 : (0, 0, 0)}
+ INFO 12:48:40,485 [AWT-EventQueue-0] (x:0) - [_FL_] fightId=1000 Cructita breed : 2341 [-1004] isControlledByAI=true obstacleId : -1 join the fight at {Point3 : (0, 0, 0)}
+ INFO 12:48:40,486 [AWT-EventQueue-0] (x:0) - [_FL_] fightId=1000 Cruken polar breed : 2340 [-1005] isControlledByAI=true obstacleId : -1 join the fight at {Point3 : (0, 0, 0)}
+ INFO 12:48:40,486 [AWT-EventQueue-0] (x:0) - [_FL_] fightId=1000 Cruken polar breed : 2340 [-1006] isControlledByAI=true obstacleId : -1 join the fight at {Point3 : (0, 0, 0)}
+ INFO 12:48:40,486 [AWT-EventQueue-0] (x:0) - [_FL_] fightId=1000 Crugmita breed : 2339 [-1007] isControlledByAI=true obstacleId : -1 join the fight at {Point3 : (0, 0, 0)}
+ INFO 12:48:40,486 [AWT-EventQueue-0] (x:0) - [_FL_] fightId=1000 Crugmita breed : 2339 [-1008] isControlledByAI=true obstacleId : -1 join the fight at {Point3 : (0, 0, 0)}
+ INFO 12:48:40,489 [AWT-EventQueue-0] (x:0) - [_FL_] fightId=1000 Jugador A breed : 5 [1009] isControlledByAI=false obstacleId : -1 join the fight at {Point3 : (0, 0, 0)}
+ INFO 12:48:41,077 [AWT-EventQueue-0] (x:0) - [_FL_] fightId=1000 Jugador B breed : 20 [1010] isControlledByAI=false obstacleId : -1 join the fight at {Point3 : (0, 0, 0)}
+ INFO 12:48:41,377 [AWT-EventQueue-0] (x:0) - [_FL_] fightId=1000 Jugador C breed : 8 [1011] isControlledByAI=false obstacleId : -1 join the fight at {Point3 : (0, 0, 0)}
+ INFO 12:48:41,403 [AWT-EventQueue-0] (x:0) - [_FL_] fightId=1000 Jugador D breed : 3 [1012] isControlledByAI=false obstacleId : 11 join the fight at {Point3 : (0, 0, 0)}
+ INFO 12:48:41,448 [AWT-EventQueue-0] (x:0) - [_FL_] fightId=1000 Jugador E breed : 7 [1013] isControlledByAI=false obstacleId : 12 join the fight at {Point3 : (0, 0, 0)}
+ INFO 12:48:50,455 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Invoca un(a) Perforatroz maduro 
+ INFO 12:48:50,456 [AWT-EventQueue-0] (x:0) - [_FL_] fightId=1000 Perforatroz maduro breed : 1383 [-1014] isControlledByAI=true obstacleId : 13 join the fight at {Point3 : (0, 0, 0)}
+ INFO 12:48:50,567 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruji d'Or: Aplica el aura Aura de resiliencia
+ INFO 12:48:50,569 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: Estabilizado
+ INFO 12:48:50,570 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: Estabilizado
+ INFO 12:48:50,570 [AWT-EventQueue-0] (x:0) - [Información (combate)] Crugmita: Estabilizado
+ INFO 12:48:54,399 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: Aplica el aura Belaura púrpura
+ INFO 12:49:01,037 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B lanza el hechizo Luz Mala.
+ INFO 12:49:01,766 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: cambia de posición
+ INFO 12:49:02,078 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: +0 PdV (fuego)
+ INFO 12:49:02,079 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: Preparación (+30 niv.)
+ INFO 12:49:05,289 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B lanza el hechizo Nascens.
+ INFO 12:49:06,393 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: Bendición Púrpura (Niv. 2)
+ INFO 12:49:06,394 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 50% de daños infligidos (Belaura púrpura)
+ INFO 12:49:06,395 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 50% de golpe crítico (Belaura púrpura)
+ INFO 12:49:09,607 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B lanza el hechizo Aurora.
+ INFO 12:49:10,122 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: Bendición Púrpura (Niv. 1)
+ INFO 12:49:10,122 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: 25% de daños infligidos (Belaura púrpura)
+ INFO 12:49:10,124 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: 25% de golpe crítico (Belaura púrpura)
+ INFO 12:49:10,126 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Bendición Púrpura (Niv. 1)
+ INFO 12:49:10,126 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: 25% de daños infligidos (Belaura púrpura)
+ INFO 12:49:10,126 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: 25% de golpe crítico (Belaura púrpura)
+ INFO 12:49:10,128 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: Aliento de Aerafal (Niv. 1)
+ INFO 12:49:10,129 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: Potencia Dracónica (+8 niv.)
+ INFO 12:49:11,823 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B lanza el hechizo Aquilón. (Crítico)
+ INFO 12:49:12,038 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: se teletransporta
+ INFO 12:49:13,347 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: es atraído 3 casillas
+ INFO 12:49:13,350 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: +0 PdV (aire)
+ INFO 12:49:13,351 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: ya no se encuentra bajo el estado 'Aliento de Aerafal'
+ INFO 12:49:13,351 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: ya no se encuentra bajo el estado 'Potencia Dracónica'
+ INFO 12:49:14,350 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: 2 PW (Carga Dracónica)
+ INFO 12:49:14,352 [AWT-EventQueue-0] (x:0) - [Información (combate)] 46 segundos devueltos para el siguiente turno.
+ INFO 12:49:14,353 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: 1 PW
+ INFO 12:49:16,300 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: 30% de curas realizadas (Punción)
+ INFO 12:49:22,570 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E lanza el hechizo Revitalización.
+ INFO 12:49:23,381 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: +0 PdV (agua)
+ INFO 12:49:23,382 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -1 PdV (neutral) (Punción)
+ INFO 12:49:23,382 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: +0 PdV (agua)
+ INFO 12:49:23,384 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -1 PdV (neutral) (Punción)
+ INFO 12:49:23,384 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: +0 PdV (agua)
+ INFO 12:49:23,385 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -1 PdV (neutral) (Punción)
+ INFO 12:49:23,386 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: +124 PdV (agua)
+ INFO 12:49:23,627 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -12 PdV (neutral) (Punción)
+ INFO 12:49:23,628 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 10% de daños infligidos
+ INFO 12:49:23,628 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: 10% de daños infligidos
+ INFO 12:49:23,630 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 10% de daños infligidos
+ INFO 12:49:23,630 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: 10% de daños infligidos
+ INFO 12:49:23,632 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E lanza el hechizo Revitalización. (Crítico)
+ INFO 12:49:24,397 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: +0 PdV (agua)
+ INFO 12:49:24,398 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -1 PdV (neutral) (Punción)
+ INFO 12:49:24,398 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: +0 PdV (agua)
+ INFO 12:49:24,399 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -1 PdV (neutral) (Punción)
+ INFO 12:49:24,400 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: +0 PdV (agua)
+ INFO 12:49:24,400 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -1 PdV (neutral) (Punción)
+ INFO 12:49:24,401 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: +15 PdV (agua)
+ INFO 12:49:24,779 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -1 PdV (neutral) (Punción)
+ INFO 12:49:24,781 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 20% de daños infligidos
+ INFO 12:49:24,782 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: 20% de daños infligidos
+ INFO 12:49:24,784 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 20% de daños infligidos
+ INFO 12:49:24,785 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: 20% de daños infligidos
+ INFO 12:49:25,777 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E lanza el hechizo Vínculo de Amistad.
+ INFO 12:49:27,625 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: Vínculo de Amistad (Niv. 1)
+ INFO 12:49:28,009 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E lanza el hechizo Revitalización.
+ INFO 12:49:28,681 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: +0 PdV (agua)
+ INFO 12:49:28,682 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -1 PdV (neutral) (Punción)
+ INFO 12:49:28,683 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: +0 PdV (agua)
+ INFO 12:49:28,684 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -1 PdV (neutral) (Punción)
+ INFO 12:49:28,685 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: +0 PdV (agua)
+ INFO 12:49:28,685 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -1 PdV (neutral) (Punción)
+ INFO 12:49:28,686 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: +4 PdV (agua)
+ INFO 12:49:29,124 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -1 PdV (neutral) (Punción)
+ INFO 12:49:29,125 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: 1 PW (Gracia Natural)
+ INFO 12:49:29,127 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: Bonus de gracia (+10 niv.)
+ INFO 12:49:29,127 [AWT-EventQueue-0] (x:0) - [Información (combate)] 56 segundos devueltos para el siguiente turno.
+ INFO 12:49:34,573 [AWT-EventQueue-0] (x:0) - [Información (combate)] Perforatroz maduro lanza el hechizo Excavación de Zafiro.
+ INFO 12:49:35,165 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Pone el glifo Filón de zafiro
+ INFO 12:49:36,259 [AWT-EventQueue-0] (x:0) - [Información (combate)] Perforatroz maduro lanza el hechizo Excavación de Oro.
+ INFO 12:49:37,002 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Pone el glifo Filón de oro
+ INFO 12:49:38,757 [AWT-EventQueue-0] (x:0) - [Información (combate)] Perforatroz maduro: 1 PA
+ INFO 12:49:38,758 [AWT-EventQueue-0] (x:0) - [Información (combate)] Perforatroz maduro: 1 PM
+ INFO 12:49:38,799 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: excava un Filón de Rubí
+ INFO 12:49:38,800 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: excava un Filón de Diamante
+ INFO 12:49:41,976 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D lanza el hechizo Excavación.
+ INFO 12:49:42,620 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Desplaza el filón
+ INFO 12:49:42,622 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 50% de daños infligidos a distancia
+ INFO 12:49:43,494 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D lanza el hechizo Excavación.
+ INFO 12:49:44,209 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Desplaza el filón
+ INFO 12:49:44,210 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: Filón de Anutrof (+1 niv.)
+ INFO 12:49:44,211 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: -100 resistencia elemental (Filón activado)
+ INFO 12:49:44,214 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Tesoros (+1 niv.) (Filón consumido)
+ INFO 12:49:44,620 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D lanza el hechizo Excavación.
+ INFO 12:49:45,347 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Desplaza el filón
+ INFO 12:49:45,348 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 2 Alcance
+ INFO 12:49:45,350 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 20 Voluntad
+ INFO 12:49:46,620 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D lanza el hechizo Deuda.
+ INFO 12:49:48,174 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: Pobretón (Niv. 1)
+ INFO 12:49:48,176 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Pone el glifo Bolsa grande (Cotización en Bolsa)
+ INFO 12:49:48,177 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Pone el glifo Bolsa grande (Cotización en Bolsa)
+ INFO 12:49:49,675 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D lanza el hechizo Torpeza.
+ INFO 12:49:51,219 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: -3 PM (Torpeza)
+ INFO 12:49:51,220 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: -125 Placaje (Torpeza)
+ INFO 12:49:51,220 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: -125 Esquiva (Torpeza)
+ INFO 12:49:51,220 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 125 Placaje (Torpeza)
+ INFO 12:49:51,221 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 125 Esquiva (Torpeza)
+ INFO 12:49:51,603 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D lanza el hechizo Aceleración.
+ INFO 12:49:52,662 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: 2 PM (Aceleración)
+ INFO 12:49:52,663 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: ya no se encuentra bajo el estado 'Tesoros'
+ INFO 12:49:55,678 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D lanza el hechizo Timo.
+ INFO 12:49:57,299 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: -22 PdV (agua)
+ INFO 12:49:57,300 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: -1 PM
+ INFO 12:49:57,302 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 1 PM
+ INFO 12:49:57,302 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D lanza el hechizo Timo.
+ INFO 12:49:58,919 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: -18 PdV (agua) (¡Anticipación!)
+ INFO 12:49:58,919 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: -1 PM
+ INFO 12:49:58,920 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 1 PM
+ INFO 12:50:00,022 [AWT-EventQueue-0] (x:0) - [Información (combate)] 46 segundos devueltos para el siguiente turno.
+ INFO 12:50:00,023 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 1 PW (Cazatesoros)
+ INFO 12:50:00,023 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Pone el glifo Bolsa grande (Cazatesoros)
+ INFO 12:50:00,024 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 2 PM (Bolsa grande de Anutrof)
+ INFO 12:50:00,024 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: +0 PdV (luz) (Tierra) (Bolsa de Anutrof)
+ INFO 12:50:00,110 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Pone el glifo Bolsa grande (Cazatesoros)
+ INFO 12:50:00,112 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Pone el glifo Bolsa grande (Cazatesoros)
+ INFO 12:50:00,112 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: -100 resistencia elemental
+ INFO 12:50:01,424 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: Estabilizado
+ INFO 12:50:25,926 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C lanza el hechizo Ráfaga. (Crítico)
+ INFO 12:50:26,256 [AWT-EventQueue-0] (x:0) - [Información (combate)] Crugmita: -87 PdV (aire) (¡Anticipación!)
+ INFO 12:50:26,653 [AWT-EventQueue-0] (x:0) - [Información (combate)] Crugmita: es atraído 1 casilla
+ INFO 12:50:26,654 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Concentración (+5 niv.)
+ INFO 12:50:27,779 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C lanza el hechizo Salto.
+ INFO 12:50:28,593 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: se teletransporta
+ INFO 12:50:31,810 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C lanza el hechizo Espada de Yopuka. (Crítico)
+ INFO 12:50:33,009 [AWT-EventQueue-0] (x:0) - [Información (combate)] Crugmita: -642 PdV  (aire)
+ INFO 12:50:33,010 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Ganancia de Daños Infligidos (+10 niv.)
+ INFO 12:50:33,010 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: 10% de daños infligidos (Espada de Yopuka)
+ INFO 12:50:33,011 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Concentración (+20 niv.)
+ INFO 12:50:34,332 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C lanza el hechizo Uppercut. (Crítico)
+ INFO 12:50:34,842 [AWT-EventQueue-0] (x:0) - [Información (combate)] Crugmita: -529 PdV  (aire)
+ INFO 12:50:34,843 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Concentración (+30 niv.)
+ INFO 12:50:34,942 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C lanza el hechizo Fulgor. (Crítico)
+ INFO 12:50:35,735 [AWT-EventQueue-0] (x:0) - [Información (combate)] Crugmita: -787 PdV  (fuego) (¡Anticipación!)
+ INFO 12:50:35,735 [AWT-EventQueue-0] (x:0) - [Información (combate)] Crugmita: Perdido (Niv. 36)
+ INFO 12:50:35,736 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Concentración (+45 niv.)
+ INFO 12:50:35,839 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C lanza el hechizo Uppercut. (Crítico)
+ INFO 12:50:36,239 [AWT-EventQueue-0] (x:0) - [Información (combate)] Crugmita: -768 PdV  (fuego)
+ INFO 12:50:36,239 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Concentración (+55 niv.)
+ INFO 12:50:36,457 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C lanza el hechizo Juicio. (Crítico)
+ INFO 12:50:37,161 [AWT-EventQueue-0] (x:0) - [Información (combate)] Crugmita: -357 PdV  (fuego)
+ INFO 12:50:37,162 [AWT-EventQueue-0] (x:0) - [Información (combate)] Crugmita: Juicio (Niv. 15)
+ INFO 12:50:37,163 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: 2 PA (Combo de PA)
+ INFO 12:50:37,163 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Concentración (+60 niv.)
+ INFO 12:50:37,165 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Concentración (+65 niv.)
+ INFO 12:50:41,484 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C lanza el hechizo Jabs. (Crítico)
+ INFO 12:50:42,097 [AWT-EventQueue-0] (x:0) - [Información (combate)] Crugmita: -848 PdV  (aire)
+ INFO 12:50:42,098 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Concentración (+105 niv.)
+ INFO 12:50:42,099 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Preparación (+40 niv.) (Concentración)
+ INFO 12:50:42,099 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Furia (+1 niv.) (Concentración)
+ INFO 12:50:42,489 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Concentración (+30 niv.)
+ INFO 12:50:43,195 [AWT-EventQueue-0] (x:0) - [Información (combate)] ¡Crugmita está fuera de combate!
+ INFO 12:50:43,893 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C lanza el hechizo Bofetada. (Crítico)
+ INFO 12:50:44,411 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Concentración (+45 niv.)
+ INFO 12:50:44,805 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: ya no se encuentra bajo el estado 'Potencia' (Yopuka aislado)
+ INFO 12:50:44,807 [AWT-EventQueue-0] (x:0) - [Información (combate)] 28 segundos devueltos para el siguiente turno.
+ INFO 12:50:44,912 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: 1 PW (Demostración)
+ INFO 12:50:44,913 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Preparación (+55 niv.) (Demostración)
+ INFO 12:50:44,914 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: 382 Armadura (Valentía)
+ INFO 12:50:46,822 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar lanza el hechizo Sacudida Glacial. (Crítico)
+ INFO 12:50:48,017 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: es atraído 3 casillas
+ INFO 12:50:48,126 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: -489 PdV (aire)
+ INFO 12:50:48,226 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar lanza el hechizo Ira según Fundis.
+ INFO 12:50:48,935 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: -268 PdV (agua)
+ INFO 12:50:56,904 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: Filón de Zafiro (Niv. 1)
+ INFO 12:50:56,905 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 15% de daños infligidos
+ INFO 12:50:56,906 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Tesoros (+1 niv.) (Filón consumido)
+ INFO 12:50:56,908 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 2 PM (Bolsa grande de Anutrof)
+ INFO 12:50:56,910 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: +0 PdV (luz) (Tierra) (Bolsa de Anutrof)
+ INFO 12:50:59,308 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: Filón de Oro (Niv. 1)
+ INFO 12:50:59,310 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Tesoros (+2 niv.) (Filón consumido)
+ INFO 12:50:59,311 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 2 PM (Bolsa grande de Anutrof)
+ INFO 12:50:59,313 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: +0 PdV (luz) (Tierra) (Bolsa de Anutrof)
+ INFO 12:51:02,231 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A lanza el hechizo Esfera.
+ INFO 12:51:03,256 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: Invoca un(a) Esfera 
+ INFO 12:51:03,294 [AWT-EventQueue-0] (x:0) - [_FL_] fightId=1000 Esfera breed : 3791 [-1015] isControlledByAI=true obstacleId : 2 join the fight at {Point3 : (0, 0, 0)}
+ INFO 12:51:05,887 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A lanza el hechizo Robo de Tiempo.
+ INFO 12:51:05,893 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 2% de daños infligidos (Potencia bruta)
+ INFO 12:51:06,484 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 1 PA
+ INFO 12:51:07,287 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A lanza el hechizo Devoción.
+ INFO 12:51:07,292 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 10% de daños infligidos (Potencia bruta)
+ INFO 12:51:08,295 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: Devoción (Niv. 3)
+ INFO 12:51:08,684 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A lanza el hechizo Desincronización. (Crítico)
+ INFO 12:51:10,107 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: La hora actual avanza 6
+ INFO 12:51:10,108 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 2 PA
+ INFO 12:51:14,850 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 12% de daños infligidos (Potencia bruta)
+ INFO 12:51:17,083 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A lanza el hechizo Distorsión. (Crítico)
+ INFO 12:51:17,092 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 1 PW (Esfera)
+ INFO 12:51:17,093 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: Devoción (Niv. 3)
+ INFO 12:51:17,094 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 3 PA
+ INFO 12:51:17,096 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 50% de daños infligidos (Puntualidad)
+ INFO 12:51:17,097 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: se teletransporta (Relojería)
+ INFO 12:51:17,101 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 50% de daños infligidos (Puntualidad)
+ INFO 12:51:17,102 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 2 PW (Vuelta a la Esfera)
+ INFO 12:51:17,105 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 2 PA (Vuelta a la Esfera)
+ INFO 12:51:17,109 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 14% de daños infligidos (Potencia bruta)
+ INFO 12:51:17,983 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: Distorsión (Niv. 10)
+ INFO 12:51:22,638 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A lanza el hechizo Desincronización. (Crítico)
+ INFO 12:51:23,535 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruji d'Or: -526 PdV (agua)
+ INFO 12:51:23,536 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: +0 PdV (neutral - robo de vida) (Deja Vu)
+ INFO 12:51:23,537 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -550 PdV (agua)
+ INFO 12:51:23,537 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: +0 PdV (neutral - robo de vida) (Deja Vu)
+ INFO 12:51:23,539 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruji d'Or: -1 PA
+ INFO 12:51:23,539 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruji d'Or: La armadura de hielo se rompe
+ INFO 12:51:23,540 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruji d'Or: ya no se encuentra bajo el estado 'Armadura de Hielo'
+ INFO 12:51:23,540 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruji d'Or: ¡Armadura Rota! (Niv. 1)
+ INFO 12:51:23,542 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -2 PA
+ INFO 12:51:24,132 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: La armadura de hielo se rompe
+ INFO 12:51:24,132 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: ya no se encuentra bajo el estado 'Armadura de Hielo'
+ INFO 12:51:24,132 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: ¡Armadura Rota! (Niv. 1)
+ INFO 12:51:24,134 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruji d'Or: -567 PdV (luz) (Fuego) (Distorsión)
+ INFO 12:51:24,134 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: +0 PdV (neutral - robo de vida) (Deja Vu)
+ INFO 12:51:24,137 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -996 PdV (luz) (Fuego) (Distorsión)
+ INFO 12:51:24,138 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: +0 PdV (neutral - robo de vida) (Deja Vu)
+ INFO 12:51:30,078 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A lanza el hechizo Martillhora.
+ INFO 12:51:30,885 [AWT-EventQueue-0] (x:0) - [Información (combate)] Crugmita: -325 PdV (agua)
+ INFO 12:51:30,887 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: +0 PdV (neutral - robo de vida) (Deja Vu)
+ INFO 12:51:30,887 [AWT-EventQueue-0] (x:0) - [Información (combate)] Crugmita: -0 PA
+ INFO 12:51:30,888 [AWT-EventQueue-0] (x:0) - [Información (combate)] Crugmita: -449 PdV (luz) (Fuego) (Distorsión)
+ INFO 12:51:30,889 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: +0 PdV (neutral - robo de vida) (Deja Vu)
+ INFO 12:51:35,122 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: -1 PA máx. (Congelado)
+ INFO 12:51:35,124 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: -1 PM máx. (Congelado)
+ INFO 12:51:35,126 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: -10% de daños causados Congelado
+ INFO 12:51:35,128 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 16% de daños infligidos (Potencia bruta)
+ INFO 12:51:36,445 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A lanza el hechizo Rayoscuro. (Crítico)
+ INFO 12:51:37,230 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -1.556 PdV (fuego)
+ INFO 12:51:37,936 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruji d'Or: -1.814 PdV (fuego)
+ INFO 12:51:37,939 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruji d'Or: -763 PdV (luz) (Fuego) (Distorsión)
+ INFO 12:51:37,942 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -1.215 PdV (luz) (Fuego) (Distorsión)
+ INFO 12:51:39,158 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A lanza el hechizo Aguja. (Crítico)
+ INFO 12:51:40,070 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -1.775 PdV (fuego)
+ INFO 12:51:40,071 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 1 PA (Aguja)
+ INFO 12:51:41,473 [AWT-EventQueue-0] (x:0) - [Información (combate)] ¡Cruken polar está fuera de combate!
+ INFO 12:51:41,777 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A lanza el hechizo Aguja. (Crítico)
+ INFO 12:51:42,694 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruji d'Or: -891 PdV (fuego) (¡Anticipación!)
+ INFO 12:51:42,694 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruji d'Or: -610 PdV (luz) (Fuego) (Distorsión)
+ INFO 12:51:45,412 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 1 PW (Mago temporal)
+ INFO 12:51:45,419 [AWT-EventQueue-0] (x:0) - [Información (combate)] 12 segundos devueltos para el siguiente turno.
+ INFO 12:51:47,533 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar lanza el hechizo Ira según Fundis.
+ INFO 12:51:48,270 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: -362 PdV (agua)
+ INFO 12:51:48,992 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar lanza el hechizo Ira según Fundis.
+ INFO 12:51:49,656 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: -362 PdV (agua)
+ INFO 12:51:50,792 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita lanza el hechizo Crujelado.
+ INFO 12:51:51,787 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: -192 PdV (agua)
+ INFO 12:51:51,788 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: +0 PdV (agua)
+ INFO 12:51:55,026 [AWT-EventQueue-0] (x:0) - [Información (combate)] Crugmita lanza el hechizo Glalito.
+ INFO 12:51:57,060 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: -350 PdV (agua)
+ INFO 12:51:57,962 [AWT-EventQueue-0] (x:0) - [Información (combate)] Crugmita lanza el hechizo Crugmita Incisivo.
+ INFO 12:51:58,333 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: -267 PdV (tierra)
+ INFO 12:51:59,387 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Crugmita Incisivo (+1 niv.)
+ INFO 12:51:59,388 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: -30 resistencia elemental
+ INFO 12:52:00,073 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita lanza el hechizo Crujelado.
+ INFO 12:52:01,102 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: -189 PdV (agua)
+ INFO 12:52:01,105 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 3% de daños infligidos (Vínculo de Amistad)
+ INFO 12:52:01,106 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 12 Resistencia elemental
+ INFO 12:52:01,721 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: 3% de curas realizadas (Vínculo de Amistad)
+ INFO 12:52:02,101 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita lanza el hechizo Escupitajo Helador.
+ INFO 12:52:02,775 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: -111 PdV (agua)
+ INFO 12:52:02,776 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Astillas Heladas (+1 niv.)
+ INFO 12:52:04,368 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: Aplica el aura Belaura púrpura
+ INFO 12:52:09,320 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B lanza el hechizo Aquilón.
+ INFO 12:52:09,835 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: se teletransporta
+ INFO 12:52:10,432 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: +66 PdV (aire)
+ INFO 12:52:12,810 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B lanza el hechizo Chubasco.
+ INFO 12:52:14,007 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: -34 PdV (agua)
+ INFO 12:52:14,404 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: es empujado 1 casilla
+ INFO 12:52:14,405 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: Talaso (+2 niv.) (Talaso)
+ INFO 12:52:23,287 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B lanza el hechizo Chubasco.
+ INFO 12:52:24,894 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: es atraído 1 casilla
+ INFO 12:52:24,896 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: +1 PdV (agua)
+ INFO 12:52:27,611 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B lanza el hechizo Chubasco.
+ INFO 12:52:29,126 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: es atraído 1 casilla
+ INFO 12:52:29,127 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: +0 PdV (agua)
+ INFO 12:52:35,061 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: 2 PW (Carga Dracónica)
+ INFO 12:52:35,063 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Bendición Púrpura (Niv. 1)
+ INFO 12:52:35,064 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 25% de daños infligidos (Belaura púrpura)
+ INFO 12:52:35,064 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 25% de golpe crítico (Belaura púrpura)
+ INFO 12:52:35,067 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: Bendición Púrpura (Niv. 1)
+ INFO 12:52:35,067 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: 25% de daños infligidos (Belaura púrpura)
+ INFO 12:52:35,068 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: 25% de golpe crítico (Belaura púrpura)
+ INFO 12:52:35,069 [AWT-EventQueue-0] (x:0) - [Información (combate)] Perforatroz maduro: Bendición Púrpura (Niv. 1)
+ INFO 12:52:35,069 [AWT-EventQueue-0] (x:0) - [Información (combate)] Perforatroz maduro: 25% de daños infligidos (Belaura púrpura)
+ INFO 12:52:35,070 [AWT-EventQueue-0] (x:0) - [Información (combate)] Perforatroz maduro: 25% de golpe crítico (Belaura púrpura)
+ INFO 12:52:35,071 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: Bendición Púrpura (Niv. 1)
+ INFO 12:52:35,071 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 25% de daños infligidos (Belaura púrpura)
+ INFO 12:52:35,072 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 25% de golpe crítico (Belaura púrpura)
+ INFO 12:52:35,076 [AWT-EventQueue-0] (x:0) - [Información (combate)] 53 segundos devueltos para el siguiente turno.
+ INFO 12:52:35,163 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: 0 PW
+ INFO 12:52:43,133 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E lanza el hechizo Revitalización. (Crítico)
+ INFO 12:52:43,853 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: +45 PdV (agua)
+ INFO 12:52:43,854 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -4 PdV (neutral) (Punción)
+ INFO 12:52:43,855 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: +0 PdV (agua)
+ INFO 12:52:43,856 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -1 PdV (neutral) (Punción)
+ INFO 12:52:43,856 [AWT-EventQueue-0] (x:0) - [Información (combate)] Perforatroz maduro: +0 PdV (agua)
+ INFO 12:52:43,857 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -1 PdV (neutral) (Punción)
+ INFO 12:52:43,858 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: +189 PdV (agua)
+ INFO 12:52:43,860 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -18 PdV (neutral) (Punción)
+ INFO 12:52:43,860 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: +24 PdV (agua)
+ INFO 12:52:44,141 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -2 PdV (neutral) (Punción)
+ INFO 12:52:44,143 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 10% de daños infligidos
+ INFO 12:52:44,143 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: 10% de daños infligidos
+ INFO 12:52:44,144 [AWT-EventQueue-0] (x:0) - [Información (combate)] Perforatroz maduro: 10% de daños infligidos
+ INFO 12:52:44,145 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 10% de daños infligidos
+ INFO 12:52:44,146 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: 10% de daños infligidos
+ INFO 12:52:44,147 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E lanza el hechizo Revitalización.
+ INFO 12:52:44,763 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: +0 PdV (agua)
+ INFO 12:52:44,764 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -1 PdV (neutral) (Punción)
+ INFO 12:52:44,764 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: +0 PdV (agua)
+ INFO 12:52:44,766 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -1 PdV (neutral) (Punción)
+ INFO 12:52:44,766 [AWT-EventQueue-0] (x:0) - [Información (combate)] Perforatroz maduro: +0 PdV (agua)
+ INFO 12:52:44,767 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -1 PdV (neutral) (Punción)
+ INFO 12:52:44,768 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: +0 PdV (agua)
+ INFO 12:52:44,769 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -1 PdV (neutral) (Punción)
+ INFO 12:52:44,770 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: +6 PdV (agua)
+ INFO 12:52:45,154 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -1 PdV (neutral) (Punción)
+ INFO 12:52:45,154 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 20% de daños infligidos
+ INFO 12:52:45,155 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: 20% de daños infligidos
+ INFO 12:52:45,156 [AWT-EventQueue-0] (x:0) - [Información (combate)] Perforatroz maduro: 20% de daños infligidos
+ INFO 12:52:45,157 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 20% de daños infligidos
+ INFO 12:52:45,159 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: 20% de daños infligidos
+ INFO 12:52:47,674 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E lanza el hechizo Psicosis.
+ INFO 12:52:48,780 [AWT-EventQueue-0] (x:0) - [Información (combate)] Esfera: -227 PdV  (aire)
+ INFO 12:52:48,781 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: Propagador (+12 niv.)
+ INFO 12:52:48,783 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: -130 PdV (aire)
+ INFO 12:52:48,785 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: Propagador (+24 niv.)
+ INFO 12:52:48,786 [AWT-EventQueue-0] (x:0) - [Información (combate)] Esfera: -20% de daños causados
+ INFO 12:52:48,786 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: -20% de daños causados
+ INFO 12:52:48,787 [AWT-EventQueue-0] (x:0) - [Información (combate)] Esfera: -20% de golpe crítico
+ INFO 12:52:48,787 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: -20% de golpe crítico
+ INFO 12:52:50,098 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E lanza el hechizo Llama Purificadora.
+ INFO 12:52:51,912 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: +0 PdV (fuego)
+ INFO 12:52:51,913 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -1 PdV (neutral) (Punción)
+ INFO 12:52:51,913 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: +0 PdV (fuego)
+ INFO 12:52:51,914 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -1 PdV (neutral) (Punción)
+ INFO 12:52:51,915 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: Marca del Reintegro (Niv. 24)
+ INFO 12:52:51,916 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: 1 PM (Marca del Reintegro)
+ INFO 12:52:51,918 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: Marca del Reintegro (Niv. 24)
+ INFO 12:52:51,918 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 1 PM (Marca del Reintegro)
+ INFO 12:52:53,626 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: 1 PW (Gracia Natural)
+ INFO 12:52:53,627 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: Bonus de gracia (+20 niv.)
+ INFO 12:52:53,627 [AWT-EventQueue-0] (x:0) - [Información (combate)] 76 segundos devueltos para el siguiente turno.
+ INFO 12:52:53,771 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruji d'Or: ya no se encuentra bajo el estado '¡Armadura Rota!'
+ INFO 12:52:53,772 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruji d'Or: Armadura de Hielo (Niv. 1)
+ INFO 12:52:53,774 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruji d'Or: Aplica el aura Aura de resiliencia
+ INFO 12:52:55,834 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: Estabilizado
+ INFO 12:52:55,836 [AWT-EventQueue-0] (x:0) - [Información (combate)] Esfera: Malus de Daños (melé) (Niv. 1)
+ INFO 12:52:56,445 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: Malus de Daños (melé) (Niv. 1)
+ INFO 12:52:56,446 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruji d'Or lanza el hechizo Picahielos.
+ INFO 12:52:57,251 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: -179 PdV (tierra)
+ INFO 12:52:57,253 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 6% de daños infligidos (Vínculo de Amistad)
+ INFO 12:52:57,254 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 24 Resistencia elemental
+ INFO 12:52:58,166 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: 6% de curas realizadas (Vínculo de Amistad)
+ INFO 12:52:58,167 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruji d'Or lanza el hechizo Crujielo.
+ INFO 12:52:58,170 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: +204 PdV (agua)
+ INFO 12:52:58,172 [AWT-EventQueue-0] (x:0) - [Información (combate)] Esfera: Astillas Heladas (+1 niv.)
+ INFO 12:53:14,508 [AWT-EventQueue-0] (x:0) - [Información (combate)] Perforatroz maduro lanza el hechizo Excavación de Zafiro.
+ INFO 12:53:15,103 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Pone el glifo Filón de zafiro
+ INFO 12:53:15,617 [AWT-EventQueue-0] (x:0) - [Información (combate)] Perforatroz maduro lanza el hechizo Excavación de Diamante.
+ INFO 12:53:16,312 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Pone el glifo Filón de diamante
+ INFO 12:53:16,931 [AWT-EventQueue-0] (x:0) - [Información (combate)] Perforatroz maduro: 1 PA
+ INFO 12:53:16,932 [AWT-EventQueue-0] (x:0) - [Información (combate)] Perforatroz maduro: 1 PM
+ INFO 12:53:17,066 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: excava un Filón de oro
+ INFO 12:53:17,068 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 2 Alcance
+ INFO 12:53:17,068 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 20 Voluntad
+ INFO 12:53:23,191 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D lanza el hechizo Aceleración.
+ INFO 12:53:23,192 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: -81 PdV (agua)
+ INFO 12:53:24,196 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 2 PM (Aceleración)
+ INFO 12:53:24,197 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: ya no se encuentra bajo el estado 'Tesoros'
+ INFO 12:53:31,149 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D lanza el hechizo Excavación.
+ INFO 12:53:31,151 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: -118 PdV (agua)
+ INFO 12:53:31,763 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Desplaza el filón
+ INFO 12:53:31,764 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 2 Alcance
+ INFO 12:53:31,765 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 20 Voluntad
+ INFO 12:53:34,689 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D lanza el hechizo Deuda.
+ INFO 12:53:34,690 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: -119 PdV (agua)
+ INFO 12:53:36,199 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruji d'Or: Pobretón (Niv. 1)
+ INFO 12:53:36,200 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Pone el glifo Bolsa grande (Cotización en Bolsa)
+ INFO 12:53:36,200 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Pone el glifo Bolsa grande (Cotización en Bolsa)
+ INFO 12:53:36,201 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D lanza el hechizo Fusión.
+ INFO 12:53:36,201 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: -117 PdV (agua)
+ INFO 12:53:37,216 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Desplaza el filón
+ INFO 12:53:37,217 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: Filón de Anutrof (+1 niv.)
+ INFO 12:53:37,219 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: -100 resistencia elemental (Filón activado)
+ INFO 12:53:37,220 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: -56 PdV (fuego)
+ INFO 12:53:37,220 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: ya no se encuentra bajo el estado 'Tesoros'
+ INFO 12:53:38,214 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D lanza el hechizo Fusión.
+ INFO 12:53:38,215 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: -119 PdV (agua)
+ INFO 12:53:39,219 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Desplaza el filón
+ INFO 12:53:39,222 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruji d'Or: Filón de Anutrof (+1 niv.)
+ INFO 12:53:39,222 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruji d'Or: -100 resistencia elemental (Filón activado)
+ INFO 12:53:39,223 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruji d'Or: -56 PdV (fuego) (¡Anticipación!)
+ INFO 12:53:39,226 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Tesoros (+1 niv.) (Filón consumido)
+ INFO 12:53:41,334 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D lanza el hechizo Torpeza.
+ INFO 12:53:41,335 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: -118 PdV (agua)
+ INFO 12:53:42,863 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: -2 PM (Torpeza)
+ INFO 12:53:42,865 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: -125 Placaje (Torpeza)
+ INFO 12:53:42,866 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: -125 Esquiva (Torpeza)
+ INFO 12:53:42,867 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 125 Placaje (Torpeza)
+ INFO 12:53:42,867 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 125 Esquiva (Torpeza)
+ INFO 12:53:42,868 [AWT-EventQueue-0] (x:0) - [Información (combate)] 59 segundos devueltos para el siguiente turno.
+ INFO 12:53:43,068 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 1 PW (Cazatesoros)
+ INFO 12:53:43,068 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Pone el glifo Bolsa grande (Cazatesoros)
+ INFO 12:53:43,069 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Pone el glifo Bolsa grande (Cazatesoros)
+ INFO 12:53:43,069 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Pone el glifo Bolsa grande (Cazatesoros)
+ INFO 12:53:43,070 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 1 PW (Tesoros)
+ INFO 12:53:43,070 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruji d'Or: -100 resistencia elemental
+ INFO 12:53:48,604 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C lanza el hechizo Ira de Yopuka. (Crítico)
+ INFO 12:53:49,511 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: Perdido (Niv. 60)
+ INFO 12:53:49,512 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: Perdido (Niv. 60)
+ INFO 12:53:49,512 [AWT-EventQueue-0] (x:0) - [Información (combate)] Crugmita: Perdido (Niv. 60)
+ INFO 12:53:49,514 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -1.249 PdV (fuego) (¡Anticipación!)
+ INFO 12:53:49,516 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -1.561 PdV (fuego)
+ INFO 12:53:49,517 [AWT-EventQueue-0] (x:0) - [Información (combate)] Crugmita: -1.791 PdV (fuego)
+ INFO 12:53:49,518 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Concentración (+85 niv.)
+ INFO 12:53:52,023 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C lanza el hechizo Borrasca. (Crítico)
+ INFO 12:53:52,440 [AWT-EventQueue-0] (x:0) - [Información (combate)] Crugmita: -179 PdV (fuego)
+ INFO 12:53:52,642 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C lanza el hechizo Espada de Yopuka. (Crítico)
+ INFO 12:53:53,850 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -379 PdV (aire)
+ INFO 12:53:53,851 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -379 PdV (aire)
+ INFO 12:53:53,853 [AWT-EventQueue-0] (x:0) - [Información (combate)] Crugmita: -421 PdV (aire)
+ INFO 12:53:53,854 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Ganancia de Daños Infligidos (+20 niv.)
+ INFO 12:53:53,854 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: 20% de daños infligidos (Espada de Yopuka)
+ INFO 12:53:53,855 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Concentración (+100 niv.)
+ INFO 12:53:53,856 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Preparación (+40 niv.) (Concentración)
+ INFO 12:53:53,856 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Furia (+2 niv.) (Concentración)
+ INFO 12:53:53,860 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -620 PdV (fuego) (Perdido)
+ INFO 12:53:53,861 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -619 PdV (fuego) (Perdido)
+ INFO 12:53:53,862 [AWT-EventQueue-0] (x:0) - [Información (combate)] Crugmita: -710 PdV (fuego) (Perdido)
+ INFO 12:53:53,863 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Concentración (+40 niv.)
+ INFO 12:53:54,238 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C lanza el hechizo Espada de Yopuka. (Crítico)
+ INFO 12:53:54,949 [AWT-EventQueue-0] (x:0) - [Información (combate)] ¡Crugmita está fuera de combate!
+ INFO 12:53:55,456 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -317 PdV (aire) (¡Anticipación!)
+ INFO 12:53:55,458 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: +475 PdV (neutral - robo de vida) (Combo de Robo de Vida)
+ INFO 12:53:55,459 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -397 PdV (aire)
+ INFO 12:53:55,460 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: +583 PdV (neutral - robo de vida) (Combo de Robo de Vida)
+ INFO 12:53:55,461 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Ganancia de Daños Infligidos (+20 niv.)
+ INFO 12:53:55,462 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: 20% de daños infligidos (Espada de Yopuka)
+ INFO 12:53:55,462 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Concentración (+55 niv.)
+ INFO 12:53:55,464 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Concentración (+60 niv.)
+ INFO 12:53:58,379 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C lanza el hechizo Juicio. (Crítico)
+ INFO 12:53:59,074 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -207 PdV (fuego)
+ INFO 12:53:59,075 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: Juicio (Niv. 15)
+ INFO 12:53:59,075 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Concentración (+65 niv.)
+ INFO 12:53:59,077 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C lanza el hechizo Borrasca. (Crítico)
+ INFO 12:53:59,477 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -179 PdV (fuego)
+ INFO 12:53:59,684 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: ya no se encuentra bajo el estado 'Juicio'
+ INFO 12:53:59,785 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C lanza el hechizo Borrasca. (Crítico)
+ INFO 12:54:00,185 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -165 PdV (fuego)
+ INFO 12:54:00,795 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C lanza el hechizo Borrasca.
+ INFO 12:54:01,194 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -114 PdV (fuego)
+ INFO 12:54:02,108 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Potencia (+30 niv.)
+ INFO 12:54:02,110 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Concentración (+115 niv.)
+ INFO 12:54:02,110 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Preparación (+40 niv.) (Concentración)
+ INFO 12:54:02,111 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Furia (+3 niv.) (Concentración)
+ INFO 12:54:02,115 [AWT-EventQueue-0] (x:0) - [Información (combate)] 49 segundos devueltos para el siguiente turno.
+ INFO 12:54:02,207 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: 3 PW (Demostración)
+ INFO 12:54:02,208 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Preparación (+60 niv.) (Demostración)
+ INFO 12:54:02,209 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: 572 Armadura (Valentía)
+ INFO 12:54:02,230 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar lanza el hechizo Ira según Fundis.
+ INFO 12:54:03,010 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: -321 PdV (agua)
+ INFO 12:54:03,011 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Congelación (+1 niv.)
+ INFO 12:54:03,703 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: -1 PA máx. (Congelado)
+ INFO 12:54:03,704 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: -1 PM máx. (Congelado)
+ INFO 12:54:03,705 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: -10% de daños causados Congelado
+ INFO 12:54:03,705 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar lanza el hechizo Ira según Fundis.
+ INFO 12:54:04,509 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: -323 PdV (agua)
+ INFO 12:54:05,429 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 1 PW (Esfera)
+ INFO 12:54:05,431 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 50% de daños infligidos (Puntualidad)
+ INFO 12:54:05,431 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: se teletransporta (Relojería)
+ INFO 12:54:05,435 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 50% de daños infligidos (Puntualidad)
+ INFO 12:54:15,701 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A lanza el hechizo Robo de Tiempo.
+ INFO 12:54:15,705 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 4% de daños infligidos (Potencia bruta)
+ INFO 12:54:16,297 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 2 PA
+ INFO 12:54:17,399 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A lanza el hechizo Devoción.
+ INFO 12:54:17,404 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 12% de daños infligidos (Potencia bruta)
+ INFO 12:54:18,416 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: Devoción (Niv. 3)
+ INFO 12:54:23,356 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A lanza el hechizo Desincronización. (Crítico)
+ INFO 12:54:24,769 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 1 PW (Esfera)
+ INFO 12:54:24,770 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: Devoción (Niv. 3)
+ INFO 12:54:24,770 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 3 PA
+ INFO 12:54:24,773 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 50% de daños infligidos (Puntualidad)
+ INFO 12:54:24,774 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 2 PW (Vuelta a la Esfera)
+ INFO 12:54:24,776 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 2 PA (Vuelta a la Esfera)
+ INFO 12:54:24,778 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: La hora actual avanza 6
+ INFO 12:54:24,779 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 2 PA
+ INFO 12:54:29,301 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 14% de daños infligidos (Potencia bruta)
+ INFO 12:54:29,888 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 16% de daños infligidos (Potencia bruta)
+ INFO 12:54:39,364 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A lanza el hechizo Distorsión. (Crítico)
+ INFO 12:54:39,370 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 1 PW (Esfera)
+ INFO 12:54:39,373 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 50% de daños infligidos (Puntualidad)
+ INFO 12:54:39,373 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: se teletransporta (Relojería)
+ INFO 12:54:39,376 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 50% de daños infligidos (Puntualidad)
+ INFO 12:54:39,377 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 2 PW (Vuelta a la Esfera)
+ INFO 12:54:40,287 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: Distorsión (Niv. 15)
+ INFO 12:54:44,715 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A lanza el hechizo Desincronización. (Crítico)
+ INFO 12:54:45,398 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: -471 PdV  (agua)
+ INFO 12:54:45,399 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: +116 PdV (neutral - robo de vida) (Deja Vu)
+ INFO 12:54:45,400 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruji d'Or: -741 PdV (agua)
+ INFO 12:54:46,513 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: +182 PdV (neutral - robo de vida) (Deja Vu)
+ INFO 12:54:46,514 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: -2 PA
+ INFO 12:54:46,515 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: La armadura de hielo se rompe
+ INFO 12:54:46,515 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: ya no se encuentra bajo el estado 'Armadura de Hielo'
+ INFO 12:54:46,517 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: ¡Armadura Rota! (Niv. 1)
+ INFO 12:54:46,518 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: -1.405 PdV  (luz) (Fuego) (Distorsión)
+ INFO 12:54:46,518 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: +345 PdV (neutral - robo de vida) (Deja Vu)
+ INFO 12:54:47,415 [AWT-EventQueue-0] (x:0) - [Información (combate)] ¡Cruji d'Or está fuera de combate!
+ INFO 12:54:49,225 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A lanza el hechizo Rayoscuro. (Crítico)
+ INFO 12:54:50,138 [AWT-EventQueue-0] (x:0) - [Información (combate)] Esfera: -740 PdV (fuego)
+ INFO 12:54:50,450 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: +127 PdV (neutral - robo de vida) (Deja Vu)
+ INFO 12:54:50,738 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: -2.785 PdV  (fuego)
+ INFO 12:54:51,050 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: +0 PdV (neutral - robo de vida) (Deja Vu)
+ INFO 12:54:51,950 [AWT-EventQueue-0] (x:0) - [Información (combate)] ¡Cructita está fuera de combate!
+ INFO 12:54:53,976 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A lanza el hechizo Rayoscuro. (Crítico)
+ INFO 12:54:54,784 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: -445 PdV (fuego)
+ INFO 12:54:55,193 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: -522 PdV (luz) (Fuego) (Distorsión)
+ INFO 12:54:55,195 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 3 PW (Mago temporal)
+ INFO 12:54:55,200 [AWT-EventQueue-0] (x:0) - [Información (combate)] 12 segundos devueltos para el siguiente turno.
+ INFO 12:54:55,388 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar lanza el hechizo Ira según Fundis. (Crítico)
+ INFO 12:54:56,095 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: -499 PdV (agua)
+ INFO 12:54:56,097 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Congelación (+2 niv.)
+ INFO 12:54:56,804 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: -2 PA máx. (Congelado)
+ INFO 12:54:56,804 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: -2 PM máx. (Congelado)
+ INFO 12:54:56,805 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: -20% de daños causados Congelado
+ INFO 12:54:56,805 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar lanza el hechizo Ira según Fundis.
+ INFO 12:54:57,614 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: -350 PdV (agua)
+ INFO 12:55:00,622 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita lanza el hechizo Crujelado.
+ INFO 12:55:01,541 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -190 PdV (agua)
+ INFO 12:55:02,146 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita lanza el hechizo Escupitajo Helador.
+ INFO 12:55:02,851 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: -141 PdV (agua)
+ INFO 12:55:02,853 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: Astillas Heladas (+1 niv.)
+ INFO 12:55:03,461 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita lanza el hechizo Escupitajo Helador. (Crítico)
+ INFO 12:55:04,156 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: -182 PdV  (agua)
+ INFO 12:55:04,789 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Astillas Heladas (+1 niv.)
+ INFO 12:55:05,604 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: Aplica el aura Belaura púrpura
+ INFO 12:55:27,524 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: -1 PA máx. (Congelado)
+ INFO 12:55:27,525 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: -1 PM máx. (Congelado)
+ INFO 12:55:27,525 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: -10% de daños causados Congelado
+ INFO 12:55:30,934 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B lanza el hechizo Aquilón.
+ INFO 12:55:31,426 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: se teletransporta
+ INFO 12:55:31,936 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: +56 PdV (aire)
+ INFO 12:55:32,339 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: es atraído 1 casilla
+ INFO 12:55:32,340 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: +66 PdV (aire)
+ INFO 12:55:41,605 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B lanza el hechizo Domoko.
+ INFO 12:55:42,613 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: Aplica el aura Belaura púrpura
+ INFO 12:55:43,927 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B lanza el hechizo Candela.
+ INFO 12:55:44,631 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: se teletransporta
+ INFO 12:55:45,037 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: Potencia Púrpura (+10 niv.)
+ INFO 12:55:45,038 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: 10% de daños infligidos
+ INFO 12:55:45,039 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Potencia Púrpura (+10 niv.)
+ INFO 12:55:45,039 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: 10% de daños infligidos
+ INFO 12:55:45,040 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -136 PdV (fuego)
+ INFO 12:55:46,436 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B lanza el hechizo Nascens.
+ INFO 12:55:47,545 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Bendición Púrpura (Niv. 2)
+ INFO 12:55:47,545 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: 50% de daños infligidos (Belaura púrpura)
+ INFO 12:55:47,546 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: 50% de golpe crítico (Belaura púrpura)
+ INFO 12:55:49,057 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B lanza el hechizo Domoko.
+ INFO 12:55:50,067 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: Aplica el aura Belaura púrpura
+ INFO 12:55:50,068 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: 4 PW (Carga Dracónica)
+ INFO 12:55:50,070 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: Bendición Púrpura (Niv. 1)
+ INFO 12:55:50,070 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 25% de daños infligidos (Belaura púrpura)
+ INFO 12:55:50,071 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 25% de golpe crítico (Belaura púrpura)
+ INFO 12:55:50,075 [AWT-EventQueue-0] (x:0) - [Información (combate)] 45 segundos devueltos para el siguiente turno.
+ INFO 12:55:50,686 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: +81 PdV (fuego) (Marca del Reintegro)
+ INFO 12:55:50,687 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -8 PdV (neutral) (Punción)
+ INFO 12:55:50,687 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: +535 PdV (fuego) (Marca del Reintegro)
+ INFO 12:55:50,688 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -53 PdV (neutral) (Punción)
+ INFO 12:55:50,689 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: ya no se encuentra bajo el estado 'Marca del Reintegro'
+ INFO 12:55:50,690 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: 0 PW
+ INFO 12:55:54,916 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E lanza el hechizo Repulsión.
+ INFO 12:55:56,316 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: es empujado 2 casillas
+ INFO 12:55:57,626 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E lanza el hechizo Revitalización.
+ INFO 12:55:58,333 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: +116 PdV (agua)
+ INFO 12:55:58,334 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -11 PdV (neutral) (Punción)
+ INFO 12:55:58,335 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: +141 PdV (agua)
+ INFO 12:55:58,336 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -14 PdV (neutral) (Punción)
+ INFO 12:55:58,336 [AWT-EventQueue-0] (x:0) - [Información (combate)] Esfera: +558 PdV (agua)
+ INFO 12:55:58,338 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -55 PdV (neutral) (Punción)
+ INFO 12:55:58,339 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 10% de daños infligidos
+ INFO 12:55:58,339 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 10% de daños infligidos
+ INFO 12:55:58,340 [AWT-EventQueue-0] (x:0) - [Información (combate)] Esfera: 10% de daños infligidos
+ INFO 12:55:58,342 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: -52 PdV (agua) (¡Anticipación!)
+ INFO 12:55:58,640 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: Propagador (+36 niv.)
+ INFO 12:55:58,641 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E lanza el hechizo Revitalización.
+ INFO 12:55:59,255 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: +0 PdV (agua)
+ INFO 12:55:59,256 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -1 PdV (neutral) (Punción)
+ INFO 12:55:59,256 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: +0 PdV (agua)
+ INFO 12:55:59,257 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -1 PdV (neutral) (Punción)
+ INFO 12:55:59,257 [AWT-EventQueue-0] (x:0) - [Información (combate)] Esfera: +409 PdV (agua)
+ INFO 12:55:59,259 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -40 PdV (neutral) (Punción)
+ INFO 12:55:59,259 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 20% de daños infligidos
+ INFO 12:55:59,260 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador A: 20% de daños infligidos
+ INFO 12:55:59,261 [AWT-EventQueue-0] (x:0) - [Información (combate)] Esfera: 20% de daños infligidos
+ INFO 12:55:59,261 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: -52 PdV (agua) (¡Anticipación!)
+ INFO 12:55:59,647 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: Propagador (+48 niv.)
+ INFO 12:56:03,729 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E lanza el hechizo Revitalización.
+ INFO 12:56:04,347 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: +0 PdV (agua)
+ INFO 12:56:04,348 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -1 PdV (neutral) (Punción)
+ INFO 12:56:04,348 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: +524 PdV (agua)
+ INFO 12:56:04,349 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -52 PdV (neutral) (Punción)
+ INFO 12:56:04,349 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: 10% de daños infligidos
+ INFO 12:56:04,350 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: 10% de daños infligidos
+ INFO 12:56:04,350 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -95 PdV (agua)
+ INFO 12:56:04,750 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: Propagador (+60 niv.)
+ INFO 12:56:05,543 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E lanza el hechizo Llama Purificadora.
+ INFO 12:56:07,364 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: +0 PdV (fuego)
+ INFO 12:56:07,365 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -1 PdV (neutral) (Punción)
+ INFO 12:56:07,366 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: +598 PdV (fuego)
+ INFO 12:56:07,366 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: -59 PdV (neutral) (Punción)
+ INFO 12:56:07,366 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: Marca del Reintegro (Niv. 24)
+ INFO 12:56:07,368 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: 1 PM (Marca del Reintegro)
+ INFO 12:56:07,369 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Marca del Reintegro (Niv. 24)
+ INFO 12:56:07,369 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: 1 PM (Marca del Reintegro)
+ INFO 12:56:07,371 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: 1 PW (Gracia Natural)
+ INFO 12:56:07,374 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador E: Bonus de gracia (+30 niv.)
+ INFO 12:56:07,375 [AWT-EventQueue-0] (x:0) - [Información (combate)] 98 segundos devueltos para el siguiente turno.
+ INFO 12:56:16,252 [AWT-EventQueue-0] (x:0) - [Información (combate)] Perforatroz maduro lanza el hechizo Excavación de Diamante.
+ INFO 12:56:16,852 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Pone el glifo Filón de diamante
+ INFO 12:56:17,152 [AWT-EventQueue-0] (x:0) - [Información (combate)] Perforatroz maduro lanza el hechizo Excavación de Zafiro.
+ INFO 12:56:17,758 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Pone el glifo Filón de zafiro
+ INFO 12:56:18,269 [AWT-EventQueue-0] (x:0) - [Información (combate)] Perforatroz maduro: 1 PA
+ INFO 12:56:18,270 [AWT-EventQueue-0] (x:0) - [Información (combate)] Perforatroz maduro: 1 PM
+ INFO 12:56:18,300 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: excava un Filón de Rubí
+ INFO 12:56:23,897 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D lanza el hechizo Aceleración.
+ INFO 12:56:24,912 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 2 PM (Aceleración)
+ INFO 12:56:24,913 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: ya no se encuentra bajo el estado 'Tesoros'
+ INFO 12:56:27,439 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D lanza el hechizo Excavación.
+ INFO 12:56:28,042 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Desplaza el filón
+ INFO 12:56:28,045 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 2 Alcance
+ INFO 12:56:28,045 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 20 Voluntad
+ INFO 12:56:31,066 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D lanza el hechizo Deuda.
+ INFO 12:56:32,579 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: Pobretón (Niv. 1)
+ INFO 12:56:32,581 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Pone el glifo Bolsa grande (Cotización en Bolsa)
+ INFO 12:56:32,582 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Pone el glifo Bolsa grande (Cotización en Bolsa)
+ INFO 12:56:32,582 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D lanza el hechizo Fusión.
+ INFO 12:56:33,587 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Desplaza el filón
+ INFO 12:56:33,589 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: Filón de Anutrof (+1 niv.)
+ INFO 12:56:33,590 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -100 resistencia elemental (Filón activado)
+ INFO 12:56:33,592 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -71 PdV (fuego) (¡Anticipación!)
+ INFO 12:56:33,594 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Tesoros (+1 niv.) (Filón consumido)
+ INFO 12:56:34,482 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D lanza el hechizo Torpeza.
+ INFO 12:56:35,998 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -2 PM (Torpeza)
+ INFO 12:56:36,000 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -125 Placaje (Torpeza)
+ INFO 12:56:36,000 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -125 Esquiva (Torpeza)
+ INFO 12:56:36,000 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 125 Placaje (Torpeza)
+ INFO 12:56:36,001 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 125 Esquiva (Torpeza)
+ INFO 12:56:38,317 [AWT-EventQueue-0] (x:0) - [Información (combate)] 79 segundos devueltos para el siguiente turno.
+ INFO 12:56:38,414 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 1 PW (Cazatesoros)
+ INFO 12:56:38,416 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Pone el glifo Bolsa grande (Cazatesoros)
+ INFO 12:56:38,416 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: Pone el glifo Bolsa grande (Cazatesoros)
+ INFO 12:56:38,417 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador D: 1 PW (Tesoros)
+ INFO 12:56:38,417 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -100 resistencia elemental
+ INFO 12:56:41,043 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C lanza el hechizo Amplificación.
+ INFO 12:56:41,647 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: 15% de daños infligidos (Amplificación)
+ INFO 12:56:41,648 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: 15% de daños infligidos (Amplificación)
+ INFO 12:56:42,454 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: 1 PM (Amplificación)
+ INFO 12:56:49,203 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C lanza el hechizo Uppercut. (Crítico)
+ INFO 12:56:49,617 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -1.255 PdV (fuego)
+ INFO 12:56:49,619 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Concentración (+25 niv.)
+ INFO 12:56:49,818 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C lanza el hechizo Espada de Yopuka. (Crítico)
+ INFO 12:56:51,032 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -462 PdV (aire) (¡Anticipación!)
+ INFO 12:56:51,033 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -899 PdV (aire)
+ INFO 12:56:51,034 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Concentración (+65 niv.)
+ INFO 12:56:51,435 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Ganancia de Daños Infligidos (+20 niv.)
+ INFO 12:56:51,435 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: 20% de daños infligidos (Espada de Yopuka)
+ INFO 12:56:51,436 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: Ganancia de Daños Infligidos (+10 niv.)
+ INFO 12:56:51,437 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: 10% de daños infligidos (Espada de Yopuka)
+ INFO 12:56:51,437 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Concentración (+80 niv.)
+ INFO 12:56:52,437 [AWT-EventQueue-0] (x:0) - [Información (combate)] ¡Cruken polar está fuera de combate!
+ INFO 12:56:54,360 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C lanza el hechizo Uppercut. (Crítico)
+ INFO 12:56:54,765 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -452 PdV (aire)
+ INFO 12:56:54,766 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Concentración (+90 niv.)
+ INFO 12:56:56,262 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C lanza el hechizo Ráfaga. (Crítico)
+ INFO 12:56:56,570 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -220 PdV (aire)
+ INFO 12:56:56,571 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador B: 2 PA (Combo de PA)
+ INFO 12:56:56,572 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: 2 PA (Combo de PA)
+ INFO 12:56:56,574 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Concentración (+95 niv.)
+ INFO 12:56:56,575 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Concentración (+100 niv.)
+ INFO 12:56:56,576 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Preparación (+40 niv.) (Concentración)
+ INFO 12:56:56,577 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Furia (+4 niv.) (Concentración)
+ INFO 12:56:58,685 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C lanza el hechizo Juicio. (Crítico)
+ INFO 12:56:59,296 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cruken polar: -344 PdV (fuego)
+ INFO 12:56:59,585 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Concentración (+5 niv.)
+ INFO 12:57:00,700 [AWT-EventQueue-0] (x:0) - [Información (combate)] ¡Cruken polar está fuera de combate!
+ INFO 12:57:02,620 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C lanza el hechizo Súper Puño Yopuka. (Crítico)
+ INFO 12:57:03,779 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: es realmente IMPRESIONANTE
+ INFO 12:57:03,782 [AWT-EventQueue-0] (x:0) - [Información (combate)] Cructita: -4.568 PdV  (fuego) (Furia)
+ INFO 12:57:03,783 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: 2 PA (Súper Puño Yopuka)
+ INFO 12:57:04,085 [AWT-EventQueue-0] (x:0) - [Información (combate)] Jugador C: Concentración (+25 niv.)
+ INFO 12:57:04,085 [AWT-EventQueue-0] (x:0) - [Información (juego)] Has ganado 178 kamas.
+ INFO 12:57:04,087 [AWT-EventQueue-0] (x:0) - [Información (juego)] Has ganado 178 kamas.
+ INFO 12:57:04,098 [AWT-EventQueue-0] (x:0) - [FIGHT] End fight with id 1000
