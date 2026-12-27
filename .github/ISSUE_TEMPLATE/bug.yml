@@ -1,0 +1,31 @@
+name: Bug / Error
+description: Something does not work / Algo no funciona
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste raw logs: they contain other players' names and chat.
+        No pegues registros sin anonimizar: contienen nombres y conversaciones de otras personas.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect? / ¿Qué pasó y qué esperabas?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps / Pasos
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Data diagnostics / Diagnóstico
+      description: "Data diagnostics → Copy diagnostics / Diagnóstico de datos → Copiar diagnóstico"
+      render: json
+  - type: input
+    id: environment
+    attributes:
+      label: Version, Windows, game language / Versión, Windows, idioma del juego
+    validations:
+      required: true
