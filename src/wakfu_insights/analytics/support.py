@@ -1,67 +1,69 @@
 """Counterfactual estimate of the damage enabled by buffs and resistance reductions.
 
-Formula (https://wakfu.wiki.gg/wiki/Damage, revision of June 2026)::
+Formula (https://wakfu.wiki.gg/wiki/Damage)::
 
     damage = base * mastery * orientation * critical * (1 + DI/100) * (1 - resistance)
-    resistance(flat) = 1 - 0.8 ** (flat / 100), capped at 90 %; floor -200 flat by spells
+    1 - resistance = 0.8 ** (flat / 100)
 
-For a hit, base, mastery, orientation and critical cancel out in the ratio between the
-observed and the counterfactual damage, so only the attacker's total damage inflicted (DI)
-and the target's flat resistance are needed. The log contains neither. The first comes from
-a profile entered by the user (or the simulator). The second comes from the same profile or,
-failing that, from the bundled wiki data. Without both nothing is estimated.
+Only the ratio between the observed and the counterfactual damage matters, so everything
+that support does not change cancels out. That includes the base resistance of the target:
+``0.8 ** ((base - removed) / 100) / 0.8 ** (base / 100)`` is ``0.8 ** (-removed / 100)``.
+Allies can remove at most 200 points from a target. What is still needed is the attacker's own
+damage inflicted (DI), which the log lacks and the user enters; without it 0 % is assumed.
 """
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Hashable, Iterable
+from dataclasses import dataclass
 from itertools import combinations
 from math import factorial
 
 from pydantic import BaseModel, Field
 
-from wakfu_insights.domain.events import CombatEvent, Element, EventType, Quality, Stat
+from wakfu_insights.domain.events import CombatEvent, EventType, Quality, Stat
 
 from .effects import EffectLedger, Interval
 from .monsters import Monster, find, monsters
 
-FORMULA_VERSION = "wiki-2026-06"
-RESISTANCE_CAP = 0.90
-RESISTANCE_FLOOR = -200.0
-_MAX_PLAYERS = 8  # Shapley is exponential in the number of contributors
+MAX_REMOVED = 200.0  # flat points, all allies together
+_MAX_PARTS = 10  # Shapley is exponential in the number of contributions
 
 
 class SupportProfile(BaseModel):
     """Values the log does not contain."""
 
     base_damage_inflicted: dict[str, float] = Field(default_factory=dict)  # percent
-    base_resistance: dict[str, float] = Field(default_factory=dict)  # flat points, wins
     monster: dict[str, str] = Field(default_factory=dict)  # chosen wiki page; "" for none
 
     def monster_for(self, name: str) -> Monster | None:
         chosen = self.monster.get(name)
         return find(name) if chosen is None else monsters().get(chosen)
 
-    def resistance(self, name: str, element: Element | None) -> float | None:
-        if name in self.base_resistance:
-            return self.base_resistance[name]
-        monster = self.monster_for(name)
-        return monster.resistance.get(element.value) if monster and element else None
+
+@dataclass
+class Help:
+    """Extra damage one supporter gave to one attacker."""
+
+    resistance: float = 0.0  # by lowering the target's resistance
+    inflicted: float = 0.0  # by raising the attacker's damage inflicted
+
+    @property
+    def total(self) -> float:
+        return self.resistance + self.inflicted
 
 
-def resistance_ratio(flat: float) -> float:
-    """Fraction of damage removed. Negative flat resistance increases damage."""
-    return float(min(RESISTANCE_CAP, 1 - 0.8 ** (flat / 100)))
+def modifier(damage_inflicted: float, removed_resistance: float) -> float:
+    """Damage relative to no damage inflicted and no resistance removed."""
+    removed = min(MAX_REMOVED, removed_resistance)
+    return float(max(0.0, 1 + damage_inflicted / 100) * 0.8 ** (-removed / 100))
 
 
-def modifier(damage_inflicted: float, flat_resistance: float) -> float:
-    flat = max(RESISTANCE_FLOOR, flat_resistance)
-    return max(0.0, 1 + damage_inflicted / 100) * (1 - resistance_ratio(flat))
-
-
-def shapley(players: Iterable[str], worth: Callable[[frozenset[str]], float]) -> dict[str, float]:
+def shapley[K: Hashable](
+    players: Iterable[K], worth: Callable[[frozenset[K]], float]
+) -> dict[K, float]:
     """Exact Shapley values; they add up to ``worth(all) - worth(nobody)``."""
-    names = sorted(set(players))
+    names = list(dict.fromkeys(players))
     n = len(names)
     cache = {
         frozenset(c): worth(frozenset(c)) for k in range(n + 1) for c in combinations(names, k)
@@ -80,7 +82,8 @@ def shapley(players: Iterable[str], worth: Callable[[frozenset[str]], float]) ->
 class SupportEstimator:
     def __init__(self, profile: SupportProfile | None = None) -> None:
         self.profile = profile or SupportProfile()
-        self.extra_damage: dict[str, float] = {}
+        self.help: dict[str, dict[str, Help]] = {}  # attacker, then supporter
+        self.assumed: set[str] = set()  # attackers whose own damage inflicted is unknown
         self.estimated_hits = 0
         self.skipped_hits = 0
 
@@ -89,68 +92,91 @@ class SupportEstimator:
         return self.estimated_hits > 0
 
     @property
+    def extra_damage(self) -> dict[str, float]:
+        """Total by supporter."""
+        result: dict[str, float] = {}
+        for supporters in self.help.values():
+            for name, given in supporters.items():
+                result[name] = result.get(name, 0.0) + given.total
+        return result
+
+    @property
     def coverage(self) -> float:
         total = self.estimated_hits + self.skipped_hits
         return self.estimated_hits / total if total else 0.0
 
-    def observe_hit(self, hit: CombatEvent, effects: EffectLedger) -> None:
-        result = self.estimate(hit, effects)
-        if result is None:
+    def observe_hit(
+        self, hit: CombatEvent, effects: EffectLedger, ally: Callable[[str | None], str | None]
+    ) -> None:
+        """``ally`` gives the player behind a name of the attacker's team, or None."""
+        parts = self.estimate(hit, effects, ally)
+        if parts is None:
             self.skipped_hits += 1
             return
         self.estimated_hits += 1
-        for name, value in result.items():
-            self.extra_damage[name] = self.extra_damage.get(name, 0.0) + value
+        attacker = ally(hit.source) or ""
+        for (name, stat), value in parts.items():
+            given = self.help.setdefault(attacker, {}).setdefault(name, Help())
+            if stat is Stat.RESISTANCE:
+                given.resistance += value
+            else:
+                given.inflicted += value
 
-    def estimate(self, hit: CombatEvent, effects: EffectLedger) -> dict[str, float] | None:
-        """Extra damage per supporter for one hit, or None when data is missing."""
-        if not hit.source or not hit.target or not hit.value or hit.quality is Quality.UNKNOWN:
+    def estimate(
+        self, hit: CombatEvent, effects: EffectLedger, ally: Callable[[str | None], str | None]
+    ) -> dict[tuple[str, Stat], float] | None:
+        """Extra damage of one hit by supporter and way of helping; None if unknown."""
+        attacker = ally(hit.source)
+        if not attacker or not hit.source or not hit.target or hit.quality is Quality.UNKNOWN:
             return None
-        attacker = hit.owner or hit.source
-        base_di = self.profile.base_damage_inflicted.get(hit.source)
-        base_resistance = self.profile.resistance(hit.target, hit.secondary_element or hit.element)
-        if base_di is None or base_resistance is None:
-            return None
+        if not hit.value:
+            return {}
+        base = self.profile.base_damage_inflicted
+        own_di = base.get(hit.source, base.get(attacker))
+        if own_di is None:
+            self.assumed.add(attacker)
+            own_di = 0.0
 
-        own_di = base_di
-        own_resistance = base_resistance
-        buffs: dict[str, float] = {}
-        reductions: dict[str, float] = {}
+        own_removed = 0.0
+        parts: dict[tuple[str, Stat], float] = {}
         for effect in effects.active_on(hit.source):
             if effect.stat is not Stat.DAMAGE_INFLICTED or effect.unit != "percent":
                 continue
             signed = effect.value if effect.kind is EventType.DAMAGE_BUFF_APPLIED else -effect.value
-            if signed > 0 and effect.source and effect.source != attacker:
-                buffs[effect.source] = buffs.get(effect.source, 0.0) + signed
+            author = ally(effect.source)
+            if signed > 0 and author and author != attacker:
+                key = (author, Stat.DAMAGE_INFLICTED)
+                parts[key] = parts.get(key, 0.0) + signed
             else:
                 own_di += signed
         for effect in effects.active_on(hit.target):
-            if effect.stat is not Stat.RESISTANCE or not _applies(effect, hit):
+            if effect.kind is not EventType.RESISTANCE_REDUCED or not _applies(effect, hit):
                 continue
-            if effect.kind is EventType.RESISTANCE_REDUCED and effect.source != attacker:
-                author = effect.source or "?"
-                reductions[author] = reductions.get(author, 0.0) + effect.value
-            else:
-                sign = -1 if effect.kind is EventType.RESISTANCE_REDUCED else 1
-                own_resistance += sign * effect.value
+            author = ally(effect.source)
+            if author == attacker:
+                own_removed += effect.value
+            elif author:
+                key = (author, Stat.RESISTANCE)
+                parts[key] = parts.get(key, 0.0) + effect.value
 
-        contributors = set(buffs) | set(reductions)
-        if not contributors:
+        if not parts:
             return {}
-        if len(contributors) > _MAX_PLAYERS:
+        if len(parts) > _MAX_PARTS:
             return None
 
-        def worth(coalition: frozenset[str]) -> float:
-            di = own_di + sum(buffs.get(name, 0.0) for name in coalition)
-            flat = own_resistance - sum(reductions.get(name, 0.0) for name in coalition)
-            return modifier(di, flat)
+        def worth(chosen: frozenset[tuple[str, Stat]]) -> float:
+            di, removed = own_di, own_removed
+            for key in chosen:
+                if key[1] is Stat.RESISTANCE:
+                    removed += parts[key]
+                else:
+                    di += parts[key]
+            return modifier(di, removed)
 
-        full = worth(frozenset(contributors))
+        full = worth(frozenset(parts))
         if full <= 0:
             return None
-        return {
-            name: hit.value * share / full for name, share in shapley(contributors, worth).items()
-        }
+        return {key: hit.value * part / full for key, part in shapley(parts, worth).items()}
 
 
 def _applies(effect: Interval, hit: CombatEvent) -> bool:

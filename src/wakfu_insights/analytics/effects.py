@@ -41,6 +41,9 @@ class Interval:
     end_turn: int | None = None
     end_round: int | None = None
     element: str | None = None
+    clock: str | None = None  # whose next turn completes one full turn of the effect
+    clock_round: int = 0
+    faded: bool = False  # assumed over: one full turn passed without a refresh
 
     @property
     def closed(self) -> bool:
@@ -78,7 +81,9 @@ class EffectLedger:
         self._refreshes: dict[tuple[str | None, str], int] = {}
 
     def consume(self, e: CombatEvent) -> None:
-        if e.type is EventType.EFFECT_REMOVED and e.target:
+        if e.type is EventType.TURN_STARTED:
+            self._fade(e)
+        elif e.type is EventType.EFFECT_REMOVED and e.target:
             self._close(e, lambda i: i.target == e.target and i.label == e.label)
         elif e.type in (EventType.ENTITY_DIED, EventType.SUMMON_REMOVED):
             self._close(e, lambda i: i.target == e.target)
@@ -102,6 +107,8 @@ class EffectLedger:
         if previous:
             before = previous.value
             previous.value = value
+            previous.clock, previous.clock_round = e.turn_owner, e.round
+            previous.faded = False
             return previous, before
         interval = Interval(
             target=e.target,
@@ -115,6 +122,8 @@ class EffectLedger:
             start_turn=e.turn,
             start_round=e.round,
             element=element,
+            clock=e.turn_owner,
+            clock_round=e.round,
         )
         self._active[key] = interval
         self.intervals.append(interval)
@@ -139,10 +148,17 @@ class EffectLedger:
             interval = self._active.pop(key)
             interval.end, interval.end_turn, interval.end_round = e.time, e.turn, e.round
 
+    def _fade(self, e: CombatEvent) -> None:
+        """The log rarely prints that an effect ended, and most last one turn."""
+        for interval in self._active.values():
+            if e.source == interval.clock or e.round > interval.clock_round + 1:
+                interval.faded = True
+
     # -- queries ------------------------------------------------------------------
 
     def active_on(self, target: str) -> list[Interval]:
-        return [i for i in self._active.values() if i.target == target]
+        """Effects assumed to be in force: refreshed less than one full turn ago."""
+        return [i for i in self._active.values() if i.target == target and not i.faded]
 
     def _sum(self, source: str, kind: EventType, unit: str, keep: Callable[[str], bool]) -> float:
         return sum(

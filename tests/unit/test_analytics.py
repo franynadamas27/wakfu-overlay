@@ -2,17 +2,16 @@ from __future__ import annotations
 
 import pytest
 
-from tests.helpers import chat, end, roster, run
+from tests.helpers import chat, end, join, roster, run
 from wakfu_insights.analytics.effects import EffectLedger
 from wakfu_insights.analytics.engine import Metric, StatsEngine
 from wakfu_insights.analytics.monsters import ELEMENTS, SPANISH, find, monsters
 from wakfu_insights.analytics.support import (
     SupportProfile,
     modifier,
-    resistance_ratio,
     shapley,
 )
-from wakfu_insights.domain.events import Element, Team
+from wakfu_insights.domain.events import Team
 from wakfu_insights.domain.models import Combat
 from wakfu_insights.simulation.generator import ANIRIPSA, PANDAWA, YOPUKA, demo_profile
 
@@ -124,15 +123,10 @@ def test_own_buffs_do_not_count_as_support() -> None:
     assert effects.damage_buffs("Panda", engine.team) == 20
 
 
-@pytest.mark.parametrize(("flat", "percent"), [(0, 0), (48, 10), (101, 20), (311, 50), (722, 80)])
-def test_resistance_formula_matches_wiki_table(flat: float, percent: float) -> None:
-    assert resistance_ratio(flat) * 100 == pytest.approx(percent, abs=0.3)
-
-
-def test_resistance_limits() -> None:
-    assert resistance_ratio(5000) == 0.90
-    assert modifier(0, -500) == modifier(0, -200)
-    assert modifier(0, -100) == pytest.approx(1.25)
+def test_modifier_matches_the_wiki_formula() -> None:
+    assert modifier(0, 100) == pytest.approx(1.25)
+    assert modifier(50, 0) == pytest.approx(1.5)
+    assert modifier(0, 500) == modifier(0, 200)  # allies cannot remove more
 
 
 def test_shapley_is_efficient_and_symmetric() -> None:
@@ -154,26 +148,68 @@ def test_support_estimate_by_hand() -> None:
         end("20:00:05"),
     ]
     (combat,) = run(lines)
-    profile = SupportProfile(base_damage_inflicted={"Yop": 0}, base_resistance={"Boss": 0})
+    profile = SupportProfile(base_damage_inflicted={"Yop": 0})
     engine = StatsEngine.replay(combat, profile=profile)
     # Without the buff the hit would have been 1000.
     assert engine.value(Metric.SUPPORT_DAMAGE, "Panda") == pytest.approx(250)
 
 
-def test_support_uses_the_resistance_of_the_element_hit() -> None:
-    profile = SupportProfile(monster={"Boss": "Northern Guard", "Otro": ""})
-    assert profile.resistance("Boss", Element.FIRE) == 410
-    assert profile.resistance("Boss", Element.AIR) == 175
-    assert profile.resistance("Boss", Element.LIGHT) is None
-    assert profile.resistance("guarda norteño", Element.AIR) == 175  # known without choosing
-    assert profile.resistance("Otro", Element.FIRE) is None
-    assert profile.resistance("Nadie", Element.FIRE) is None
-    profile.base_resistance["Boss"] = 50
-    assert profile.resistance("Boss", Element.FIRE) == 50
+def _support(*lines: str, **base: float) -> StatsEngine:
+    (combat,) = run([*roster(), *lines, end("20:01:00")])
+    return StatsEngine.replay(combat, profile=SupportProfile(base_damage_inflicted=base))
 
 
-def test_an_enemy_can_be_told_apart_from_a_known_name() -> None:
-    assert SupportProfile(monster={"Tofu": ""}).resistance("Tofu", Element.FIRE) is None
+def test_support_is_split_by_attacker_and_way_of_helping() -> None:
+    engine = _support(
+        chat("20:00:01", "Panda lanza el hechizo Ánimo."),
+        chat("20:00:02", "Yop: 25% de daños infligidos"),
+        chat("20:00:02", "Boss: -100 resistencia elemental"),
+        chat("20:00:03", "Yop lanza el hechizo Espada."),
+        chat("20:00:04", "Boss: -1.000 PdV (fuego)"),
+        Yop=0,
+    )
+    given = engine.support.help["Yop"]["Panda"]
+    # 1000 = 640 x 1.25 x 1.25, and both ways weigh the same.
+    assert given.resistance == pytest.approx(180)
+    assert given.inflicted == pytest.approx(180)
+    assert not engine.support.assumed
+
+
+def test_an_effect_counts_for_one_full_turn() -> None:
+    engine = _support(
+        chat("20:00:01", "Panda lanza el hechizo Ánimo."),
+        chat("20:00:02", "Boss: -100 resistencia elemental"),
+        chat("20:00:03", "Yop lanza el hechizo Espada."),
+        chat("20:00:04", "Boss: -125 PdV (fuego)"),
+        chat("20:00:05", "Panda lanza el hechizo Leche."),
+        chat("20:00:06", "Yop lanza el hechizo Espada."),
+        chat("20:00:07", "Boss: -125 PdV (fuego)"),
+    )
+    assert engine.support.extra_damage == {"Panda": pytest.approx(25)}
+    assert engine.support.assumed == {"Yop"}
+
+
+def test_unknown_monsters_do_not_block_the_estimate() -> None:
+    assert SupportProfile().monster_for("Nadie") is None
+    assert SupportProfile(monster={"Tofu": ""}).monster_for("Tofu") is None
+    chosen = SupportProfile(monster={"Boss": "Northern Guard"}).monster_for("Boss")
+    assert chosen and chosen.resistance["fire"] == 410
+
+
+def test_class_effects_are_credited_to_their_class() -> None:
+    lines = [
+        join("20:00:00", "Hada", 20, 1, False),
+        join("20:00:00", "Reloj", 5, 2, False),
+        join("20:00:00", "Boss", 900, 3, True),
+        chat("20:00:01", "Reloj lanza el hechizo Aguja."),
+        chat("20:00:02", "Boss: -100 resistencia elemental (Belaura ébano)"),
+        chat("20:00:03", "Boss: -125 PdV (fuego)"),
+        end("20:00:05"),
+    ]
+    (combat,) = run(lines)
+    engine = StatsEngine.replay(combat)
+    assert engine.support.help["Reloj"]["Hada"].resistance == pytest.approx(25)
+    assert engine.value(Metric.RESISTANCE, "Hada") == 100
 
 
 def test_bundled_monsters_are_complete() -> None:
@@ -182,10 +218,10 @@ def test_bundled_monsters_are_complete() -> None:
     assert all(find(spanish) for spanish in SPANISH)
 
 
-def test_support_is_unavailable_without_profile(demo: Combat) -> None:
+def test_missing_damage_inflicted_is_reported(demo: Combat) -> None:
     engine = StatsEngine.replay(demo)
-    assert not engine.available(Metric.SUPPORT_DAMAGE)
-    assert not engine.support.extra_damage
+    assert engine.available(Metric.SUPPORT_DAMAGE)
+    assert YOPUKA in engine.support.assumed
 
 
 def test_simulated_support_recovers_the_hidden_truth(demo: Combat) -> None:

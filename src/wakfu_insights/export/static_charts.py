@@ -180,7 +180,7 @@ def methodology(engine: StatsEngine) -> list[str]:
             )
         )
     else:
-        notes.append(tr("Daño por soporte: no disponible, faltan datos de los personajes."))
+        notes.append(tr("Daño por soporte: no disponible."))
     return notes
 
 

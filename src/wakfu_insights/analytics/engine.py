@@ -16,6 +16,15 @@ from .support import SupportEstimator, SupportProfile
 
 UNATTRIBUTED = "—"
 
+# Effects only one class can cause. They fire later, in somebody else's turn, so the author
+# guessed from the last spell is often wrong.
+_CLASS_EFFECTS = {
+    "Belaura": "Belíade", "Maldición Ébano": "Belíade", "Filón": "Anutrof",
+    "Vínculo de Amistad": "Aniripsa", "Revitalización": "Aniripsa",
+    "Puntualidad": "Xelor", "Espada de Yopuka": "Yopuka", "Amplificación": "Yopuka",
+}  # fmt: skip
+_SAME_MOMENT = 0.05  # seconds
+
 
 def _bucket() -> defaultdict[str, float]:
     return defaultdict(float)
@@ -130,6 +139,7 @@ class StatsEngine:
         self.last_at: datetime = combat.started_at
         self.last_seq = -1
         self.unattributed_damage = 0.0
+        self._last_state: CombatEvent | None = None
         self._handlers: dict[EventType, Callable[[CombatEvent], None]] = {
             EventType.DAMAGE_DEALT: self._damage,
             EventType.HEAL_RECEIVED: self._heal,
@@ -160,10 +170,37 @@ class StatsEngine:
         if event.type is EventType.FIGHT_STARTED:
             self.started_at = event.time
         self.last_at = event.time
+        event = self._credit(event)
         self.effects.consume(event)
         if handler := self._handlers.get(event.type):
             handler(event)
         return True
+
+    def _credit(self, e: CombatEvent) -> CombatEvent:
+        """Correct the author of effects that only one class can cause."""
+        if e.type is EventType.EFFECT_APPLIED:
+            self._last_state = e
+            return e
+        if e.stat not in (Stat.RESISTANCE, Stat.DAMAGE_INFLICTED):
+            return e
+        label, state = e.label, self._last_state
+        if (
+            label is None
+            and state is not None
+            and state.target == e.target
+            and (state.label or "").startswith("Filón")
+            and (e.time - state.time).total_seconds() <= _SAME_MOMENT
+        ):
+            label = state.label  # the bonus of a mine is printed without its name
+        wanted = next(
+            (c for start, c in _CLASS_EFFECTS.items() if (label or "").startswith(start)), None
+        )
+        if wanted is None:
+            return e
+        players = [p.name for p in self.members() if p.class_name == wanted]
+        if len(players) != 1 or players[0] == e.source:
+            return e
+        return e.model_copy(update={"source": players[0], "owner": None})
 
     # -- handlers -----------------------------------------------------------------
 
@@ -207,7 +244,8 @@ class StatsEngine:
         dealer.by_target[e.target or UNATTRIBUTED] += value
         dealer.by_turn[e.turn] += value
         dealer.by_round[e.round] += value
-        self.support.observe_hit(e, self.effects)
+        if team is Team.ALLY:
+            self.support.observe_hit(e, self.effects, self._ally)
 
     def _heal(self, e: CombatEvent) -> None:
         value = e.value or 0.0
@@ -268,6 +306,12 @@ class StatsEngine:
     def owner_of(self, name: str) -> str:
         entity = self.combat.entities.get(name)
         return entity.owner if entity and entity.owner else name
+
+    def _ally(self, name: str | None) -> str | None:
+        """The player of our team behind a name, or None."""
+        if name is None or self.team(name) is not Team.ALLY:
+            return None
+        return self.owner_of(name)
 
     def members(self, team: Team = Team.ALLY, merge_summons: bool = True) -> list[Entity]:
         return [
