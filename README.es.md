@@ -10,8 +10,7 @@ compararlo después.
 ![Dashboard con un combate simulado](docs/images/summary.png)
 ![Overlay con un combate simulado](docs/images/overlay.png)
 
-> **Proyecto no oficial de la comunidad.** Ankama no lo ha hecho, respaldado ni autorizado. Lee
-> [¿Está permitido?](#está-permitido) antes de usarlo.
+> **Proyecto no oficial de la comunidad.** No está afiliado a Ankama.
 
 ## Qué hace
 
@@ -77,14 +76,6 @@ Límites conocidos:
   introduces tú, y supone que los efectos duran un turno.
 - Dos luchadores con el mismo nombre no se distinguen y se suman.
 - La armadura absorbida y la curación sobrante no constan en el registro.
-
-## ¿Está permitido?
-
-No lo sabemos, y lo usas bajo tu responsabilidad. Las condiciones de Ankama, tal como aparecen en
-Steam y revisadas en diciembre de 2026, no mencionan los overlays ni la lectura de registros. Sí
-tienen cláusulas amplias que podrían interpretarse en contra de herramientas como esta, sobre todo
-la 5.3.2 (recopilar información en el juego) y las 5.2.4 y 5.2.5 (software relacionado con el
-cliente y programas que se ejecutan a la vez). No hay ningún permiso expreso de Ankama.
 
 ## Licencia
 
