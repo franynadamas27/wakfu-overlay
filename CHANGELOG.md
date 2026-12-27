@@ -11,7 +11,9 @@ First version.
 - Dashboard with summary, live fight, history, comparison, players, global statistics, settings
   and diagnostics.
 - Net resistance reductions, buffs and an optional estimate of the damage from support.
-- Resistances of 1,359 monsters from the Wakfu wiki, used for that estimate.
+- Support tab: how much of each character's damage comes from each teammate, split into lowered
+  resistances and raised damage inflicted.
+- Resistances of 1,359 monsters from the Wakfu wiki, shown for each recognised enemy.
 - PDF, PNG, SVG, CSV and JSON exports, with anonymous mode.
 - Fight simulator and replay.
 - Interface in Spanish, English and French.

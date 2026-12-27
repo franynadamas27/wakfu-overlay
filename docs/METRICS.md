@@ -39,26 +39,36 @@ These metrics measure points, not usefulness: 100 points on a target nobody hits
 
 ## Damage from support (estimate)
 
-How much of the damage would be missing without the buffs and reductions of teammates. From the
-[Wakfu wiki](https://wakfu.wiki.gg/wiki/Damage) (June 2026):
+How much of the damage would be missing without the buffs and reductions of teammates. The Support
+tab of the summary shows it per attacker, per supporter and per way of helping. From the
+[Wakfu wiki](https://wakfu.wiki.gg/wiki/Damage):
 
 ```
-modifier = (1 + DI / 100) × (1 - resistance)
-resistance = 1 - 0.8 ^ (flat / 100)      maximum 90 %, flat not below -200
+modifier = (1 + DI / 100) × 0.8 ^ (-removed resistance / 100)      at most 200 points removed
 ```
 
-For each hit, `extra = damage × (1 - modifier without support ÷ modifier with support)`. When
-several people helped, the extra is divided with
+The base resistance of the target multiplies both the real and the unsupported damage, so it
+cancels out and is not needed. For each hit, `extra = damage × (1 - modifier without support ÷
+modifier with support)`. When several effects helped, the extra is divided with
 [Shapley values](https://en.wikipedia.org/wiki/Shapley_value): the average contribution over every
-order in which they could have helped. The parts always add up to the total.
+order in which they could have been applied. The parts always add up to the total.
 
-It needs the base % damage inflicted of the attacker and the base resistance of the target, which
-the log lacks. Enter the first in Settings, as shown in the character sheet. Resistances per element
-come from a bundled copy of the [Wakfu wiki](https://wakfu.wiki.gg/wiki/Category:Monsters), written
-by players. Where the wiki gives a range, the middle is used. Few pages have a Spanish name, so an
-enemy is only matched by its exact name; for the rest, choose the monster in Settings once. A value
-typed by hand wins. Without these data the metric is "not available". Hits without the data are skipped and the covered share is shown. Other modifiers of the game are assumed equal in
-both cases, so treat the result as an approximation. It has only been checked with simulated fights.
+What it assumes:
+
+- The base % damage inflicted of each attacker is entered in Settings, as shown in the character
+  sheet. When it is missing 0 % is used, which makes the damage inflicted part too high, and a
+  warning is shown.
+- The log rarely says when an effect ends. It counts until the fighter in whose turn it was last
+  printed starts another turn. Most of these effects last one turn; longer ones are undercounted.
+- Effects that only one class can cause (`_CLASS_EFFECTS` in `analytics/engine.py`) are credited to
+  that class when there is exactly one in the team.
+- Enemies that share a name are treated as one.
+- Bonuses to critical hit, mastery or AP are left out.
+
+It has been compared with simulated fights only, so treat it as an approximation.
+
+Monster resistances, from a bundled copy of the
+[wiki](https://wakfu.wiki.gg/wiki/Category:Monsters), are shown in the Enemies tab for information.
 
 Do not add this metric to "damage dealt": it is a part of the damage teammates already show.
 

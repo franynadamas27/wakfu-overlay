@@ -124,28 +124,26 @@ class SettingsPage(Page):
             label(
                 tr(
                     "Para estimar el daño que aporta cada soporte, escribe el % de daños "
-                    "infligidos que muestra la ficha de cada personaje. Las resistencias de los "
-                    "enemigos salen de la wiki de Wakfu; si un enemigo no se reconoce, elige su "
-                    "monstruo."
+                    "infligidos que muestra la ficha de cada personaje fuera de combate. Las "
+                    "resistencias de los enemigos no cambian ese cálculo: solo se muestran en la "
+                    "pestaña Enemigos."
                 ),
                 "muted",
                 wrap=True,
             )
         )
         self._enemies: set[str] = set()
-        self.profile = QTableWidget(0, 4)
+        self.profile = QTableWidget(0, 3)
         self.profile.setHorizontalHeaderLabels(
             [
                 tr("Nombre"),
                 tr("% de daños infligidos"),
-                tr("Resistencia (puntos)"),
                 tr("Resistencias según la wiki"),
             ]
         )
         self.profile.horizontalHeader().setStretchLastSection(True)
         self.profile.setColumnWidth(0, 200)
         self.profile.setColumnWidth(1, 170)
-        self.profile.setColumnWidth(2, 160)
         self.profile.setMinimumHeight(220)
         self.body.addWidget(self.profile)
         save = QPushButton(tr("Guardar valores"))
@@ -163,7 +161,7 @@ class SettingsPage(Page):
             label(
                 tr(
                     "Datos de monstruos: wakfu.wiki.gg, CC BY-SA 4.0. Los escriben jugadores y "
-                    "pueden contener errores. Un valor escrito a mano tiene prioridad."
+                    "pueden contener errores."
                 ),
                 "muted",
                 wrap=True,
@@ -284,9 +282,7 @@ class SettingsPage(Page):
         profile = self.controller.settings.support_profile
         engine = self.controller.selected
         names = dict.fromkeys(engine.combat.entities) if engine else {}
-        names |= dict.fromkeys(
-            [*profile.base_damage_inflicted, *profile.base_resistance, *profile.monster]
-        )
+        names |= dict.fromkeys([*profile.base_damage_inflicted, *profile.monster])
         self._enemies = set(profile.monster)
         if engine:
             entities = engine.combat.entities.values()
@@ -294,19 +290,14 @@ class SettingsPage(Page):
         self.profile.setRowCount(len(names))
         for row, name in enumerate(names):
             self.profile.setItem(row, 0, QTableWidgetItem(name))
-            for column, source in (
-                (1, profile.base_damage_inflicted), (2, profile.base_resistance),
-            ):  # fmt: skip
-                value = source.get(name)
-                self.profile.setItem(
-                    row, column, QTableWidgetItem("" if value is None else f"{value:g}")
-                )
+            value = profile.base_damage_inflicted.get(name)
+            self.profile.setItem(row, 1, QTableWidgetItem("" if value is None else f"{value:g}"))
             found = profile.monster_for(name) if name in self._enemies else None
             missing = tr("Sin reconocer") if name in self._enemies else ""
             cell = QTableWidgetItem(resistance_text(found) if found else missing)
             cell.setFlags(cell.flags() & ~Qt.ItemFlag.ItemIsEditable)
             cell.setToolTip(cell.text())
-            self.profile.setItem(row, 3, cell)
+            self.profile.setItem(row, 2, cell)
 
     def _profile_row_changed(self, row: int, *_: int) -> None:
         name = self.profile.item(row, 0)
@@ -330,18 +321,16 @@ class SettingsPage(Page):
 
     def _save_profile(self) -> None:
         profile = self.controller.settings.support_profile
-        for column, target in (
-            (1, profile.base_damage_inflicted), (2, profile.base_resistance),
-        ):  # fmt: skip
-            target.clear()
-            for row in range(self.profile.rowCount()):
-                name, cell = self.profile.item(row, 0), self.profile.item(row, column)
-                try:
-                    value = float(cell.text().replace(",", ".")) if cell and cell.text() else None
-                except ValueError:
-                    value = None
-                if name and name.text() and value is not None:
-                    target[name.text()] = value
+        target = profile.base_damage_inflicted
+        target.clear()
+        for row in range(self.profile.rowCount()):
+            name, cell = self.profile.item(row, 0), self.profile.item(row, 1)
+            try:
+                value = float(cell.text().replace(",", ".")) if cell and cell.text() else None
+            except ValueError:
+                value = None
+            if name and name.text() and value is not None:
+                target[name.text()] = value
         self.controller.save_settings()
         if engine := self.controller.selected:
             self.controller.select(engine.combat)

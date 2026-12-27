@@ -28,6 +28,8 @@ from wakfu_insights.presentation.widgets.bar_list import BarItem, BarList, apply
 from wakfu_insights.presentation.widgets.chart_view import ChartView
 
 from .common import Page, StatCard, Table, label
+from .monster_picker import resistance_text
+from .support_tab import SupportTab
 
 _CARDS = (
     Metric.DAMAGE, Metric.HEALING, Metric.ARMOR, Metric.RESISTANCE, Metric.OFFENSIVE,
@@ -132,6 +134,8 @@ class SummaryPage(Page):
         for index, view in enumerate(self.views):
             grid.addWidget(view, index // 2, index % 2)
         self.tabs.addTab(graphs, tr("Gráficas"))
+        self.support = SupportTab(controller)
+        self.tabs.addTab(self.support, tr("Soportes"))
         self.enemies = EnemyTab(controller)
         self.tabs.addTab(self.enemies, tr("Enemigos"))
         self.effects = EffectTab(controller)
@@ -170,6 +174,7 @@ class SummaryPage(Page):
             card.set(labels.number(total), note)
         self.filters.load(engine)
         self._draw()
+        self.support.load(engine)
         self.enemies.load(engine)
         self.effects.load(engine)
         self.timeline.load(engine)
@@ -237,10 +242,15 @@ class EnemyTab(QWidget):
         }
         entity = engine.combat.entities[name]
         note = tr("{n} enemigos comparten este nombre y se suman.", n=entity.count)
+        monster = engine.support.profile.monster_for(name)
+        resistances = (
+            f"{tr('Resistencias según la wiki')}: {resistance_text(monster)}" if monster else ""
+        )
         self.facts.setText(
             f"{tr('Daño recibido')}: {labels.number(stats.taken)}   "
             f"{tr('Daño infligido')}: {labels.number(stats.damage)}   "
             f"{tr('Resistencia reducida')}: {labels.number(sum(reduced.values()))}"
+            + (f"\n{resistances}" if resistances else "")
             + (f"\n{note}" if entity.count > 1 else "")
         )
         colors = self.controller.colors(engine.combat)
@@ -568,9 +578,11 @@ class PlayersPage(Page):
             if engine.available(Metric.SUPPORT_DAMAGE)
             else tr("No disponible")
         )
+        helped = sum(h.total for h in engine.support.help.get(name, {}).values())
         self.facts.fill(
             [
                 [tr("Daño infligido"), number(s.damage), inferred],
+                [tr("Parte debida a sus soportes"), number(helped), estimated],
                 [tr("Daño directo"), number(s.damage - s.indirect), inferred],
                 [tr("Daño indirecto"), number(s.indirect), inferred],
                 [tr("Daño de invocaciones"), number(s.summon), inferred],
@@ -590,7 +602,7 @@ class PlayersPage(Page):
                 [tr("Resistencia reducida"), number(reduction.effective), inferred],
                 [tr("Aumento de daños a aliados"),
                  f"{number(engine.value(Metric.OFFENSIVE, name))} %", inferred],
-                [tr("Daño adicional generado por soporte"), support, estimated],
+                [tr("Daño que añade a sus compañeros"), support, estimated],
                 [tr("Muertes"), number(s.deaths), observed],
             ]
         )  # fmt: skip

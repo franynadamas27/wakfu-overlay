@@ -31,7 +31,7 @@ _ELEMENT_TEXT = ("fuego", "agua", "tierra", "aire")
 
 def demo_profile() -> SupportProfile:
     """The hidden values of the simulated fighters, so estimates can be demonstrated."""
-    return SupportProfile(base_damage_inflicted=_DAMAGE_INFLICTED, base_resistance=_RESISTANCE)
+    return SupportProfile(base_damage_inflicted=_DAMAGE_INFLICTED)
 
 
 @dataclass
@@ -82,10 +82,9 @@ class DemoFight:
         self, source: str, target: _Fighter, base: float, element: str, label: str = ""
     ) -> None:
         damage_inflicted = _DAMAGE_INFLICTED[source] + sum(self._buffs.get(source, {}).values())
-        flat = _RESISTANCE.get(target.name, 200) - sum(
-            self._reductions.get(target.name, {}).values()
-        )
-        value = base * self._rng.uniform(0.9, 1.1) * modifier(damage_inflicted, flat)
+        removed = sum(self._reductions.get(target.name, {}).values())
+        resisted = 0.8 ** (_RESISTANCE.get(target.name, 200) / 100)
+        value = base * self._rng.uniform(0.9, 1.1) * modifier(damage_inflicted, removed) * resisted
         if self._critical:
             value *= 1.25
         amount = f"{round(value):,}".replace(",", ".")

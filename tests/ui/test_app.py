@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 from PySide6.QtCore import QEvent, Qt
-from PySide6.QtWidgets import QApplication, QMessageBox
+from PySide6.QtWidgets import QApplication, QLabel, QMessageBox
 
 from wakfu_insights import i18n
 from wakfu_insights.__main__ import Application
@@ -25,9 +25,10 @@ from wakfu_insights.presentation.dashboard.history import (
     HistoryPage,
 )
 from wakfu_insights.presentation.dashboard.monster_picker import MonsterPicker
+from wakfu_insights.presentation.dashboard.support_tab import ShareBar
 from wakfu_insights.presentation.dashboard.system import DiagnosticsPage, SettingsPage
 from wakfu_insights.presentation.widgets.bar_list import BarItem, BarList
-from wakfu_insights.simulation.generator import BOSS, XELOR, DemoFight, demo_combat
+from wakfu_insights.simulation.generator import BOSS, PANDAWA, XELOR, YOPUKA, DemoFight, demo_combat
 
 
 @pytest.fixture
@@ -237,8 +238,18 @@ def test_choosing_the_monster_of_an_enemy(app: Application) -> None:
     assert picker.chosen() == ""
 
     page.set_monster(BOSS, "Northern Guard")
-    assert "Northern Guard" in page.profile.item(rows[BOSS], 3).text()
+    assert "Northern Guard" in page.profile.item(rows[BOSS], 2).text()
     assert app.controller.settings.support_profile.monster[BOSS] == "Northern Guard"
+
+
+def test_support_tab_explains_each_character(app: Application) -> None:
+    app.controller.select(demo_combat(1, datetime(2026, 1, 1, 20), 3))
+    app.dashboard.show_page(SummaryPage)
+    tab = app.dashboard.page(SummaryPage).support
+    text = " ".join(w.text() for w in tab.findChildren(QLabel))
+    assert YOPUKA in text and PANDAWA in text
+    assert "por bajar resistencias" in text and "por subir sus daños infligidos" in text
+    assert tab.findChildren(ShareBar)
 
 
 def test_chart_tooltip_hide_and_export(app: Application, tmp_path: Path) -> None:
