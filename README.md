@@ -9,8 +9,7 @@ fight and keeps every fight so you can study and compare them later.
 ![Dashboard with a simulated fight](docs/images/summary.png)
 ![Overlay with a simulated fight](docs/images/overlay.png)
 
-> **Unofficial community project.** It is not made, endorsed or authorised by Ankama. Read
-> [Is it allowed?](#is-it-allowed) before you use it.
+> **Unofficial community project.** Not affiliated with Ankama.
 
 ## What it does
 
@@ -73,15 +72,6 @@ Known limits:
   enter yourself, and assumes that effects last one turn.
 - Two fighters with the same name cannot be told apart and are added together.
 - Armor that was absorbed and healing beyond full health are not in the log.
-
-## Is it allowed?
-
-We do not know, and you use it at your own risk. Ankama's terms, as published on Steam and
-reviewed in December 2026, do not mention overlays or reading log files. They do contain broad
-clauses that could be read against tools like this one, in particular 5.3.2 (collecting information
-in the game) and 5.2.4 and 5.2.5 (software related to the client and programs running alongside it). There is no
-express permission from Ankama. Details are in
-[the source analysis](docs/DATA_SOURCE_ANALYSIS.md#terms-of-use).
 
 ## Documentation
 
