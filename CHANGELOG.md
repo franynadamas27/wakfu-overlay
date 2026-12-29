@@ -2,9 +2,9 @@
 
 This project follows [Semantic Versioning](https://semver.org).
 
-## [Unreleased] 0.1.0
+## 0.1.1 - 2026-12-29
 
-First version.
+First published version.
 
 - Passive reading of the Spanish client log, with rotation and import of old files.
 - Overlay with several panels, click-through mode, global shortcuts and tray icon.

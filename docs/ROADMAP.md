@@ -1,6 +1,6 @@
 # Roadmap
 
-State in version 0.1.0. "Verified" says how.
+State in version 0.1.1. "Verified" says how.
 
 | Phase | Task | State |
 |---|---|---|

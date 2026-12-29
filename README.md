@@ -32,7 +32,12 @@ fight and keeps every fight so you can study and compare them later.
 
 ## Install
 
-There is no published release yet. Until there is one, run it from source or build it:
+Download the file ending in `windows-x64.exe` from the
+[latest release](https://github.com/franynadamas27/wakfu-overlay/releases/latest) and open it. There
+is nothing to install. The program is not signed, so Windows SmartScreen shows a warning: click
+"More info" and then "Run anyway". To check the download, compare it with `SHA256SUMS.txt`.
+
+To run it from source:
 
 ```powershell
 git clone https://github.com/franynadamas27/wakfu-overlay
@@ -42,8 +47,7 @@ uv run wakfu-insights
 ```
 
 This needs [uv](https://docs.astral.sh/uv/). To build the executable and the portable ZIP in
-`dist/`, run `uv run python scripts/build.py`. The builds are not signed, so Windows SmartScreen may
-warn about them. Compare the file with `SHA256SUMS.txt` if you downloaded it.
+`dist/`, run `uv run python scripts/build.py`.
 
 ## Use
 

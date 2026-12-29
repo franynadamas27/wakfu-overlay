@@ -1,6 +1,6 @@
 [project]
 name = "wakfu-combat-insights"
-version = "0.1.0"
+version = "0.1.1"
 description = "Unofficial, passive combat analytics overlay and dashboard for the MMORPG Wakfu"
 readme = "README.md"
 requires-python = ">=3.12,<3.14"

@@ -1,4 +1,4 @@
-# Pushing a tag such as v0.1.0 prepares a draft release. A person reviews and publishes it.
+# Pushing a tag such as v0.1.1 builds the program and publishes the release for everyone.
 name: Release
 
 on:
@@ -21,10 +21,11 @@ jobs:
         run: test "${GITHUB_REF_NAME}" = "v$(uv run python -c 'import wakfu_insights as w; print(w.__version__)')"
       - run: uv run pytest
       - run: uv run python scripts/build.py
-      - name: Create the draft release
+      - name: Publish the release
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: >
-          gh release create "$GITHUB_REF_NAME" --draft --generate-notes --notes-file CHANGELOG.md
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "Wakfu Combat Insights ${GITHUB_REF_NAME#v}"
+          --notes-file .github/release-notes.md
           dist/*.exe dist/*.zip dist/SHA256SUMS.txt

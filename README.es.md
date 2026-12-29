@@ -33,7 +33,13 @@ compararlo después.
 
 ## Instalación
 
-Todavía no hay ninguna versión publicada. Mientras tanto, ejecútalo desde el código:
+Descarga el archivo que termina en `windows-x64.exe` de la
+[última versión](https://github.com/franynadamas27/wakfu-overlay/releases/latest) y ábrelo. No hay
+que instalar nada. El programa no está firmado, así que Windows SmartScreen muestra un aviso: pulsa
+«Más información» y después «Ejecutar de todas formas». Para comprobar la descarga, compárala con
+`SHA256SUMS.txt`.
+
+Para ejecutarlo desde el código:
 
 ```powershell
 git clone https://github.com/franynadamas27/wakfu-overlay
@@ -43,8 +49,7 @@ uv run wakfu-insights
 ```
 
 Hace falta [uv](https://docs.astral.sh/uv/). Para crear el ejecutable y el ZIP portátil en `dist/`,
-usa `uv run python scripts/build.py`. No están firmados, así que Windows SmartScreen puede avisar.
-Si los has descargado, compáralos con `SHA256SUMS.txt`.
+usa `uv run python scripts/build.py`.
 
 ## Uso
 
